@@ -338,3 +338,13 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;letter-spacing:.5px
   .act{right:calc(100px + var(--sr))}
   .treat{width:58px;height:58px;font-size:21px}
 }
+
+/* ---------- route picker ---------- */
+#pickB{background:radial-gradient(90% 80% at 60% 30%,rgba(120,90,255,.18),transparent 70%),linear-gradient(160deg,#2a0b28,#12040e)}
+.boards{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:4px 6px 8px}
+.b-card{position:relative;border-radius:22px;background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:4px;padding:16px 18px;text-align:left;box-shadow:inset 0 0 0 2px rgba(255,255,255,.12),0 10px 24px rgba(0,0,0,.4);transition:transform .15s;min-height:0}
+.b-card b{font-family:var(--display);font-weight:400;font-size:28px;line-height:1}
+.b-card small{font-size:12.5px;opacity:.9}
+.b-num{position:absolute;top:12px;left:14px;padding:3px 10px;border-radius:999px;background:rgba(0,0,0,.55);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold)}
+.b-card.on{box-shadow:inset 0 0 0 3px var(--gold),0 0 26px rgba(255,194,61,.45);transform:scale(1.02)}
+@media (max-height:420px){.b-card b{font-size:22px}.b-card{padding:12px 14px}}

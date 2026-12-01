@@ -96,6 +96,10 @@ const CELLS = {
   stem: ["Blood stem cell", "Lives in the bone marrow and can become any kind of blood cell."],
   o2: ["Oxygen", "Breathed in by the lungs and carried by red blood cells."],
   macro: ["Macrophage", "A big white cell that eats germs and old or damaged red cells."],
+  neuron: ["Neuron", "A brain cell that sends messages with tiny electrical signals."],
+  astro: ["Astrocyte", "A star-shaped helper that feeds neurons and guards the brain's blood vessels."],
+  microglia: ["Microglia", "The brain's own clean-up crew and defenders."],
+  oligo: ["Oligodendrocyte", "Wraps axons in myelin so signals travel fast."],
 };
 
 const MYTHS = [
@@ -108,8 +112,9 @@ const MYTHS = [
   ["Warriors can't have big dreams.", "Warriors become doctors, artists, athletes and more."],
 ];
 
-// The route. len is in road segments; road has curves (c) and hills (h).
-const ZONES = [
+// The routes. len is in road segments. Board 1 tours the heart, lungs and
+// spleen; board 2 climbs the arteries into the brain. ZONES is the one in play.
+const ZONES_HEART = [
   { id: "marrow", vp: 0.6, ground: "img/ground/marrow.webp", name: "Bone Marrow", bg: "img/bg_marrow.webp", len: 700,
     road: ["#0e0508", "#170a0e"], side: ["#6b3b22", "#5c321d"], rumble: ["#f3d9b8", "#c97a5a"], lane: "rgba(255,230,200,.5)", fog: "#763133",
     deco: ["stem", "stem", "rbc", "neutrophil", "lymph", "platelet", "macro"], mercy: ["marrow", "marrow2"] },
@@ -132,6 +137,25 @@ const ZONES = [
     road: ["#0e0508", "#170a0e"], side: ["#5a2e18", "#4d2714"], rumble: ["#f3d9b8", "#ffc23d"], lane: "rgba(255,230,200,.55)", fog: "#763133",
     deco: ["stem", "rbc", "neutrophil", "platelet", "lymph"], mercy: ["final"] },
 ];
+const ZONES_BRAIN = [
+  { ...ZONES_HEART[0], len: 600 },
+  { ...ZONES_HEART[1], len: 900 },
+  { id: "artery", vp: 0.57, ground: "img/ground/vessel.webp", name: "Arteries to the brain", bg: "img/bg_artery.webp", len: 900,
+    road: ["#0e0508", "#170a0e"], side: ["#3d0710", "#33060d"], rumble: ["#ff8ba0", "#c0283f"], lane: "rgba(255,200,210,.5)", fog: "#60221d",
+    deco: ["rbc", "rbc", "sickle", "platelet", "rbc", "sickle"], mercy: ["artery", "tcd"] },
+  { id: "brain", vp: 0.66, ground: "img/ground/brain.webp", name: "Brain", bg: "img/bg_brain.webp", len: 1400,
+    road: ["#0e0508", "#170a0e"], side: ["#1a0f3a", "#150c30"], rumble: ["#8fe8ff", "#b07cff"], lane: "rgba(190,230,255,.55)", fog: "#392867",
+    deco: ["neuron", "neuron", "astro", "microglia", "oligo", "rbc"], mercy: ["brain", "brain2"] },
+  { id: "veins", vp: 0.47, ground: "img/ground/vessel.webp", name: "Veins · heading home", bg: "img/bg_vessel.webp", len: 900,
+    road: ["#0e0508", "#170a0e"], side: ["#3d0710", "#33060d"], rumble: ["#c07090", "#7a2840"], lane: "rgba(255,200,210,.5)", fog: "#4a1a2a",
+    deco: ["rbc", "rbc", "platelet", "neutrophil", "lymph"], mercy: ["venous"] },
+  { ...ZONES_HEART[6], len: 700 },
+];
+const BOARDS = {
+  1: { name: "Heart & Lungs", route: "Marrow · Bloodstream · Heart · Lungs · Spleen · Marrow", zones: ZONES_HEART, cover: "img/bg_lung.webp" },
+  2: { name: "The Brain", route: "Marrow · Bloodstream · Arteries · Brain · Veins · Marrow", zones: ZONES_BRAIN, cover: "img/bg_brain.webp" },
+};
+let ZONES = ZONES_HEART;
 
 // What Mercy says, keyed to her recordings in voice/mercy/<key>.mp3
 const MERCY = {
@@ -152,6 +176,12 @@ const MERCY = {
   share: "Sharing is caring! Warriors are stronger together.",
   crystal: "Nice! You picked up a Health Crystal. Save it for a blockage, or use it for a boost.",
   final: "Final stretch! Race back to the bone marrow!",
+  artery: "We're climbing the arteries to the brain! Your brain uses about one fifth of your body's oxygen, so it needs blood flowing all the time.",
+  tcd: "In sickle cell disease, brain arteries can get narrow. That's why kids get a TCD ultrasound every year. It checks how fast blood flows in the brain.",
+  brain: "Welcome to the brain! Billions of neurons are talking to each other with tiny electrical signals.",
+  brain2: "If sickled cells block a vessel in the brain, it can cause a stroke. Hydroxyurea, and for some Warriors regular blood transfusions, help protect the brain.",
+  stroke: "Stroke alert! Knowing the signs can save a life. Answer this Warrior Card!",
+  venous: "Great job, Warriors! Now we ride the veins back toward the bone marrow.",
   lead: "You're in first place! Keep it up!",
   behind: "Don't give up! Use your crystals and catch up!",
   finish1: "You crossed the finish line! Amazing driving!",
@@ -394,13 +424,14 @@ function buildTrack() {
       let curve = (r() < 0.25 ? 0 : (r() < 0.5 ? -1 : 1) * (1 + r() * 3.5));
       // big climbs and drops keep the ride interesting; each zone has its own feel
       // grade = rise per unit forward; capped so a climb never becomes a wall
-      const GRADE = { marrow: 0.1, vessel: 0.16, heartR: 0.19, lung: 0.21, heartL: 0.19, spleen: 0.14, home: 0.14 }[Z.id] || 0.15;
+      const GRADE = { marrow: 0.1, vessel: 0.16, heartR: 0.19, lung: 0.21, heartL: 0.19, spleen: 0.14, home: 0.14, artery: 0.22, brain: 0.15, veins: 0.13 }[Z.id] || 0.15;
       let hill = (0.45 + r() * 0.55) * GRADE * L * (r() < 0.5 ? -1 : 1);
       // alternate up and down so the road never drifts too far from the backdrop
       const y = lastY();
       if (y > 4000 && hill > 0) hill = -hill; else if (y < -4000 && hill < 0) hill = -hill;
       if (Z.id === "marrow" && SEGS.length < 80) { curve = 0; hill = 0; }
       if (Z.id === "spleen") curve *= 1.3;                    // twisty filter maze
+      if (Z.id === "brain") curve *= 1.2;                     // winding through the folds
       road(e, h, l, curve, hill, zi);
     }
   });
@@ -463,7 +494,7 @@ const cellImg = (kind) => img(`img/cells/${kind}.webp`);
 /* ================= race state ================= */
 let R = null;            // the current race
 let state = "title";     // title | pick | track | film | count | race | card | pause | results
-let me = { warrior: store.get("wt-race-warrior", prof.character || "theo"), kart: store.get("wt-race-kart", "rbc") };
+let me = { warrior: store.get("wt-race-warrior", prof.character || "theo"), kart: store.get("wt-race-kart", "rbc"), board: store.get("wt-race-board", 1) };
 if (!WARRIORS.some((w) => w.id === me.warrior)) me.warrior = "theo";
 
 function statMul(k) {
@@ -473,9 +504,10 @@ function statMul(k) {
 function makeRacer(w, kart, ai, z, x) {
   return { id: w.id, name: w.name, color: w.color, kart, ai, z, x, speed: 0, lane: x,
     stun: 0, slow: 0, boost: 0, trapped: 0, seq: 0, bag: [], impact: 0, finish: null,
-    nearT: 0, seqDone: false, think: 0, stuckNoted: false, skill: ai ? 0.9 : 1, dodge: 0.6 };
+    nearT: 0, seqDone: false, strokeDone: false, think: 0, stuckNoted: false, skill: ai ? 0.9 : 1, dodge: 0.6 };
 }
 function newRace() {
+  ZONES = (BOARDS[me.board] || BOARDS[1]).zones;
   buildTrack();
   const others = WARRIORS.filter((w) => w.id !== me.warrior);
   const kartPool = KARTS.map((k) => k.id).filter((k) => k !== me.kart).sort(() => Math.random() - 0.5);
@@ -886,6 +918,50 @@ function sequestrationCheck(dt) {
   }
 }
 
+/* ================= Stroke alert: a FAST card in the brain ================= */
+const STROKE_Q = [
+  { q: "Your friend's face suddenly droops on one side and one arm feels weak. What do you do?",
+    a: ["Call 911 right away", "Let them sleep it off", "Give them water and wait"], c: 0,
+    why: "Face drooping, Arm weakness and Speech trouble are stroke signs. Time matters: call 911 right away." },
+  { q: "Which of these can be a sign of a stroke?",
+    a: ["Sudden trouble speaking or understanding", "A runny nose", "Feeling hungry"], c: 0,
+    why: "Sudden trouble speaking, a drooping face, arm weakness or a very bad headache can mean stroke. Call 911." },
+  { q: "What check helps find kids with sickle cell who are at risk of a stroke?",
+    a: ["A yearly TCD ultrasound of the brain", "An eye test", "A hearing test"], c: 0,
+    why: "A transcranial Doppler (TCD) ultrasound measures blood flow in brain arteries, usually every year from age 2 to 16." },
+];
+function strokeCheck() {
+  const P = R.P, Z = ZONES[segAt(P.z).zi];
+  if (Z.id !== "brain" || P.strokeDone || P.finish != null) return;
+  const into = (P.z / SEG - ZONE_START[ZONES.indexOf(Z)]) / Z.len;
+  if (into > 0.45) {
+    P.strokeDone = true;
+    sfx.trap(); flash("rgba(120,160,255,.4)");
+    mercySay("stroke", true);
+    setTimeout(() => showStrokeCard(), 700);
+  }
+}
+function showStrokeCard() {
+  state = "card";
+  const c = pick(STROKE_Q), P = R.P;
+  $("cardP").innerHTML = `<div class="card-h"><img src="img/mercy_face.webp" alt=""><div><span class="tag">Stroke alert</span><h2>Know the signs!</h2></div></div>
+    <p class="fact" style="margin:0 0 4px">Sickled cells can block blood flow in the brain. Spotting a stroke fast can save a life.</p>
+    <div class="q">${c.q}</div><div class="ans">${c.a.map((a, i) => `<button data-i="${i}">${a}</button>`).join("")}</div><p id="verdict" class="verdict"></p>`;
+  $("card").classList.remove("hidden");
+  $("cardP").querySelectorAll(".ans button").forEach((b) => b.addEventListener("click", () => {
+    const i = +b.dataset.i, ok = i === c.c;
+    $("cardP").querySelectorAll(".ans button").forEach((q) => { q.disabled = true; if (+q.dataset.i === c.c) q.classList.add("ok"); });
+    if (!ok) b.classList.add("no");
+    $("verdict").innerHTML = (ok ? "<b>Correct! +75 impact.</b> " : "<b>Not quite.</b> ") + c.why;
+    R.learnedStroke = c.why;
+    if (ok) { sfx.good(); P.impact += 75; impactPop(); R.correct++; post({ type: "bonus", correct: true }); } else sfx.bad();
+    setTimeout(() => {
+      $("card").classList.add("hidden"); state = "race"; last = performance.now();
+      if (ok) { P.boost = 2; warriorSay(P.id, "boost", true); }
+    }, ok ? 2600 : 3600);
+  }));
+}
+
 /* ================= Warrior Card: escape the spleen ================= */
 function showCard() {
   state = "card";
@@ -942,6 +1018,7 @@ function update(dt) {
   }
   sharing(dt);
   sequestrationCheck(dt);
+  strokeCheck();
   stepShots(dt);
   P.bust = Math.max(0, P.bust - dt);
   R.wave = Math.max(0, R.wave - dt * 1.5); R.blink = Math.max(0, R.blink - dt * 2.5);
@@ -1364,7 +1441,7 @@ requestAnimationFrame(loop);
 
 /* ================= screens ================= */
 // Title → Warrior → ride → intro film (skippable) → countdown → race
-const SCREENS = ["title", "pickW", "pickK", "film", "card", "pause", "results"];
+const SCREENS = ["title", "pickW", "pickK", "pickB", "film", "card", "pause", "results"];
 function show(id) {
   SCREENS.forEach((s) => $(s).classList.toggle("hidden", s !== id));
   $("hud").classList.toggle("hidden", !["race", "count", "card", "pause"].includes(id) && id !== "hud");
@@ -1373,6 +1450,7 @@ function go(id) {
   sfx.tap();
   if (id === "pickW") buildWarriors();
   if (id === "pickK") buildKarts();
+  if (id === "pickB") buildBoards();
   state = id; show(id); engineStop();
   if (id === "title") showBest();
 }
@@ -1434,7 +1512,15 @@ function buildKarts() {
   $("pvPerk").textContent = "★ " + K.perk;
   $("pvStats").innerHTML = [["Speed", K.spd], ["Start", K.acc], ["Handling", K.hnd]].map(([l, v]) => `<span>${l}</span><div class="bar"><i style="width:${v * 20}%"></i></div>`).join("");
 }
-$("toRace").addEventListener("click", () => startRace(true));
+$("toRace").addEventListener("click", () => go("pickB"));
+
+// step 3: the route
+function buildBoards() {
+  $("boards").innerHTML = Object.entries(BOARDS).map(([n, B]) => `<button class="b-card${+n === +me.board ? " on" : ""}" data-b="${n}" style="background-image:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(10,4,20,.92)),url(${B.cover})">
+      <span class="b-num">Board ${n}</span><b>${B.name}</b><small>${B.route}</small></button>`).join("");
+  $("boards").querySelectorAll("[data-b]").forEach((b) => b.addEventListener("click", () => { me.board = +b.dataset.b; store.set("wt-race-board", me.board); sfx.tap(); buildBoards(); }));
+}
+$("toRace2").addEventListener("click", () => startRace(true));
 
 /* intro film: Dr. Amos shrinks the Warriors and introduces Mercy */
 function playFilm(done) {
@@ -1458,7 +1544,7 @@ function startRace(withFilm = false) {
 }
 function countdown() {
   state = "count"; show("hud");
-  ["title", "pickW", "pickK", "film", "results"].forEach((s) => $(s).classList.add("hidden"));
+  ["title", "pickW", "pickK", "pickB", "film", "results"].forEach((s) => $(s).classList.add("hidden"));
   $("hud").classList.remove("hidden");
   engineStart();
   setTrack(opts.track); setDuck(false);
@@ -1506,7 +1592,8 @@ function showResults() {
     ? "Treating blockages and sharing crystals made you the biggest helper on the track."
     : "Impact points come from treating blockages (+100), answering Warrior Cards (+75), sharing crystals (+50) and boosts (+10).";
   // what you learned this race
-  const facts = ["marrow2", "vocfact", "lung2", "spleen2"].filter((k) => R.heard.has(k)).map((k) => MERCY[k]);
+  const facts = ["marrow2", "vocfact", "lung2", "spleen2", "tcd", "brain2"].filter((k) => R.heard.has(k)).map((k) => MERCY[k]);
+  if (R.learnedStroke) facts.unshift(R.learnedStroke);
   const cells = R.spotted.map((k) => `<span class="cell-chip"><img src="img/cells/${k}.webp" alt="">${CELLS[k][0]}</span>`).join("");
   const crys = [...R.used].map((t) => CRYSTALS.find((c) => c.id === t)).map((c) => `<li>${c.icon} <b>${c.name}:</b> ${c.fact}</li>`).join("");
   const myths = [...R.myths].slice(0, 2).map((i) => `<li>🛡️ <b>Myth busted:</b> ${MYTHS[i][1]}</li>`).join("");
@@ -1525,12 +1612,12 @@ KARTS.forEach((k) => img(`img/karts/${k.id}.webp`));
 Object.keys(CELLS).forEach((k) => cellImg(k));
 setTrack(opts.track);
 WARRIORS.forEach((w) => img(`img/drivers/${w.id}.webp`));
-setTimeout(() => { ZONES.forEach((z) => { img(z.bg); img(z.ground); }); img("img/ground/road.webp"); }, 300);
+setTimeout(() => { [...ZONES_HEART, ...ZONES_BRAIN].forEach((z) => { img(z.bg); img(z.ground); }); img("img/ground/road.webp"); }, 300);
 setTimeout(() => Object.keys(MERCY).forEach((k) => { const a = new Audio(); a.preload = "metadata"; a.src = `voice/mercy/${k}.mp3`; voiceCache[`voice/mercy/${k}.mp3`] = a; }), 2500);
 showBest();
 show("title");
 // dev handle for tests
-window.__race = { get R() { return R; }, get state() { return state; }, set state(v) { state = v; }, MERCY, ZONES, startRace, useCrystal, fireBlast, usePower,
+window.__race = { get R() { return R; }, get state() { return state; }, set state(v) { state = v; }, MERCY, get ZONES() { return ZONES; }, BOARDS, startRace, useCrystal, fireBlast, usePower,
   // fast simulation for tests: an autopilot steers around trouble and uses crystals
   // mode.naive: a weak player who never steers or treats; mode.blast: fires the blaster at clumps
   sim(seconds, dt = 1 / 30, mode = {}) {
