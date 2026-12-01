@@ -7,7 +7,7 @@
 <title>Bloodstream Rush · Warriors Thrive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
-<link rel="stylesheet" href="race.css?v=4">
+<link rel="stylesheet" href="race.css?v=5">
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -69,7 +69,7 @@
 <section id="pickW" class="screen hidden">
   <header class="pick-head">
     <button class="back" data-go="title" aria-label="Back">‹</button>
-    <h2><small>Step 1 of 2</small>Choose your Warrior</h2>
+    <h2><small>Step 1 of 3</small>Choose your Warrior</h2>
     <button id="toKart" class="btn">Next ›</button>
   </header>
   <div class="pickw-body">
@@ -86,8 +86,8 @@
 <section id="pickK" class="screen hidden">
   <header class="pick-head">
     <button class="back" data-go="pickW" aria-label="Back">‹</button>
-    <h2><small>Step 2 of 2</small>Choose your ride</h2>
-    <button id="toRace" class="btn">Race! ›</button>
+    <h2><small>Step 2 of 3</small>Choose your ride</h2>
+    <button id="toRace" class="btn">Next ›</button>
   </header>
   <div class="pickk-body">
     <div class="preview">
@@ -100,6 +100,16 @@
     </div>
     <div id="karts" class="karts"></div>
   </div>
+</section>
+
+<!-- step 3: choose your route -->
+<section id="pickB" class="screen hidden">
+  <header class="pick-head">
+    <button class="back" data-go="pickK" aria-label="Back">‹</button>
+    <h2><small>Step 3 of 3</small>Choose your route</h2>
+    <button id="toRace2" class="btn">Race! ›</button>
+  </header>
+  <div id="boards" class="boards"></div>
 </section>
 
 <!-- intro film -->
@@ -151,6 +161,6 @@
 <div id="rotate" class="rotate"><div><span>📱↻</span><p>Turn your phone sideways to race</p></div></div>
 
 <audio id="music" src="music.mp3" loop preload="none"></audio>
-<script src="race.js?v=4"></script>
+<script src="race.js?v=5"></script>
 </body>
 </html>
