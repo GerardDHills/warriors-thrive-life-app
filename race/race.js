@@ -23,6 +23,8 @@ function ageYears() {
   return { "5-7": 6, "8-12": 10, "13-17": 15, "18-22": 20 }[prof.ageGroup] ?? null;
 }
 const AGE = ageYears();
+// Multiplayer (mp.js) plugs in here; null means a solo race
+let MP = null;
 const imgs = {};
 function img(src) { if (!imgs[src]) { const i = new Image(); i.decoding = "async"; i.src = src; imgs[src] = i; } return imgs[src]; }
 const ready = (i) => i && i.complete && i.naturalWidth > 0;
@@ -463,7 +465,7 @@ function decorate(r) {
   SEGS[START].sprites.push({ kind: "arch", x: 0, y: 0, s: 1 });
   SEGS[ENDSEG].sprites.push({ kind: "arch", x: 0, y: 0, s: 1 });
   // gameplay objects
-  const place = (i, o) => SEGS[i] && SEGS[i].objs.push(o);
+  const place = (i, o) => { if (!SEGS[i]) return; o.s = i; o.k = SEGS[i].objs.length; SEGS[i].objs.push(o); };
   for (let zi = 0; zi < ZONES.length; zi++) {
     const a = Math.max(ZONE_START[zi], 90), b = ZONE_START[zi] + ZONES[zi].len - 20, id = ZONES[zi].id;
     for (let i = a; i < b; i += 22 + Math.floor(r() * 22)) {
@@ -471,7 +473,7 @@ function decorate(r) {
       if (roll < 0.34) {
         // a little line of crystals
         const o2 = id === "lung" && r() < 0.5;
-        place(i, { t: "crystal", x: laneX(lane), w: 0.32, type: o2 ? "o2" : pick(["water", "pain", "hu", "warm"]) });
+        place(i, { t: "crystal", x: laneX(lane), w: 0.32, type: o2 ? "o2" : ["water", "pain", "hu", "warm"][Math.floor(r() * 4)] });
       } else if (roll < 0.47) {
         place(i, { t: "boost", x: laneX(lane), w: 0.42 });
       } else if (roll < 0.70 && id !== "marrow") {
@@ -488,6 +490,9 @@ function decorate(r) {
   }
 }
 
+// Clear a road object. In a multiplayer race the clear is shared with everyone.
+function kill(o) { if (o.gone) return; o.gone = true; o.burst = R.t; if (MP && MP.live) MP.gone(o); }
+
 /* cell sprites (painted, medically accurate) */
 const cellImg = (kind) => img(`img/cells/${kind}.webp`);
 
@@ -502,9 +507,34 @@ function statMul(k) {
   return { top: 0.9 + K.spd * 0.03, acc: 0.6 + K.acc * 0.12, hnd: 0.7 + K.hnd * 0.12 };
 }
 function makeRacer(w, kart, ai, z, x) {
-  return { id: w.id, name: w.name, color: w.color, kart, ai, z, x, speed: 0, lane: x,
+  return { id: w.id, name: w.name, color: w.color, kart, ai, z, x, speed: 0, lane: x, human: !ai, remote: false, nick: "",
     stun: 0, slow: 0, boost: 0, trapped: 0, seq: 0, bag: [], impact: 0, finish: null,
     nearT: 0, seqDone: false, strokeDone: false, think: 0, stuckNoted: false, skill: ai ? 0.9 : 1, dodge: 0.6 };
+}
+// cfg (multiplayer only): { board, grid: [{ w, kart, kind: "me"|"human"|"ai", nick, z, x }], simAI }
+// With no P (the big screen just watches), R.P is null.
+function newRaceMP(cfg) {
+  ZONES = (BOARDS[cfg.board] || BOARDS[1]).zones;
+  buildTrack();
+  const grid = cfg.grid.map((g) => {
+    const r = makeRacer(WARRIORS.find((q) => q.id === g.w), g.kart, g.kind === "ai", g.z, g.x);
+    r.human = g.kind !== "ai"; r.nick = g.nick || ""; r.pid = g.pid;
+    r.remote = g.kind === "human" || (g.kind === "ai" && !cfg.simAI);
+    if (g.kind === "ai" && cfg.simAI) r.bag.push(pick(["water", "pain", "hu"]));
+    return r;
+  });
+  const P = grid.find((r) => !r.remote && r.human) || null;
+  if (P && P.kart === "stem") P.bag.push(pick(["water", "pain"]), pick(["hu", "warm"]));
+  if (P && P.kart === "gene") P.bag.push("o2");
+  R = { racers: grid, P, t: 0, zone: -1, mercySaid: new Set(), shareCool: 6, posSaid: 0, finished: false,
+        cleared: new Set(), taken: new Set(), beatT: 0, breathT: 0, steer: 0, camX: 0, bgX: 0, shake: 0, endT: 0,
+        firstVoc: true, firstDrone: true, firstCrystal: true, correct: 0, refZ: 0,
+        heard: new Set(), spotted: [], myths: new Set(), used: new Set(), laneT: 1, pressX: 0, steerDir: 0, shots: [], wave: 0, blink: 0 };
+  if (P) {
+    Object.assign(P, { ammo: BLAST_MAX, ammoT: 0, powers: 2, bust: 0, shield: 0, autoClear: 0 });
+    updateBag(); updateBlast(); updatePower(); $("impact").textContent = "0";
+  }
+  buildProgress();
 }
 function newRace() {
   ZONES = (BOARDS[me.board] || BOARDS[1]).zones;
@@ -539,11 +569,11 @@ function newRace() {
 const keys = { left: false, right: false };
 const nearestLane = (x) => clamp(Math.round((x / (2 / LANES)) + (LANES - 1) / 2), 0, LANES - 1);
 function steerStart(dir) {
-  if (!R) return;
+  if (!R || !R.P) return;
   R.pressX = R.P.x; R.pressT = performance.now(); R.steerDir = dir; R.laneT = null;
 }
 function steerEnd(dir) {
-  if (!R) return;
+  if (!R || !R.P) return;
   const moved = Math.abs(R.P.x - R.pressX), quick = performance.now() - (R.pressT || 0) < 220;
   R.laneT = moved < 0.3 && quick ? clamp(nearestLane(R.pressX) + dir, 0, LANES - 1) : nearestLane(R.P.x + dir * 0.12);
 }
@@ -575,7 +605,7 @@ addEventListener("keyup", (e) => {
 let drag = null;
 cv.addEventListener("pointerdown", (e) => { if (state === "race") drag = { x0: e.clientX, id: e.pointerId, done: false }; });
 cv.addEventListener("pointermove", (e) => {
-  if (!drag || e.pointerId !== drag.id || drag.done || !R) return;
+  if (!drag || e.pointerId !== drag.id || drag.done || !R || !R.P) return;
   const d = e.clientX - drag.x0;
   if (Math.abs(d) > 40) { drag.done = true; R.laneT = clamp(nearestLane(R.P.x) + Math.sign(d), 0, LANES - 1); sfx.tap(); }
 });
@@ -628,7 +658,7 @@ function useCrystal() {
   if (hit || P.stun > 0) {
     // treat the blockage: clear every jam on that stretch of vessel
     const s0 = hit ? hit.s.i : Math.floor(P.z / SEG);
-    for (let i = s0 - 2; i < s0 + 3; i++) SEGS[i] && SEGS[i].objs.forEach((o) => { if (o.t === "voc") { o.gone = true; o.burst = R.t; } });
+    for (let i = s0 - 2; i < s0 + 3; i++) SEGS[i] && SEGS[i].objs.forEach((o) => { if (o.t === "voc") kill(o); });
     P.stun = 0; P.slow = 0; P.boost = Math.max(P.boost, 1.0);
     P.impact += 100; impactPop(100);
     sfx.treat(); flash("rgba(93,255,160,.35)");
@@ -670,7 +700,7 @@ function stepShots(dt) {
       for (const o of sg.objs) {
         if (o.gone || !(o.t === "voc" || o.t === "drone" || o.t === "myth")) continue;
         if (Math.abs(o.x - sh.x) > (o.w + 0.34) / 2) continue;
-        o.gone = true; o.burst = R.t; sh.done = true; sh.hitT = R.t;
+        kill(o); sh.done = true; sh.hitT = R.t;
         if (o.t === "voc") { P.impact += 25; impactPop(); toast("💦 Clump broken up! +25", 1100); sfx.treat(); if (!R.mercySaid.has("blast")) { R.mercySaid.add("blast"); learnCard("💦", "Flow Blast", "Good blood flow and fluids help keep sickled cells from clumping and blocking vessels."); } }
         else if (o.t === "drone") { P.impact += 25; impactPop(); toast("⚡ Society drone zapped! +25", 1100); sfx.zap(); R.myths.add(o.myth); }
         else { toast("Myth popped!", 900); sfx.zap(); }
@@ -701,20 +731,23 @@ function usePower() {
   const P = R.P, W_ = POWERS[P.id];
   if (!W_ || P.powers < 1) { sfx.bad(); return; }
   P.powers -= 1; updatePower();
-  const near = R.racers.filter((r) => r.ai && Math.abs(r.z - P.z) < 3500);
+  const near = R.racers.filter((r) => r !== P && !r.remote && Math.abs(r.z - P.z) < 3500);
+  const pals = R.racers.filter((r) => r.remote && r.human && !r.left && Math.abs(r.z - P.z) < 3500);
   if (P.id === "theo") { P.bust = 5; }
   else if (P.id === "luciana") {
     const s0 = Math.floor(P.z / SEG);
-    for (let i = s0; i < s0 + 70; i++) SEGS[i] && SEGS[i].objs.forEach((o) => { if (!o.gone && (o.t === "voc" || o.t === "drone" || o.t === "myth")) { o.gone = true; o.burst = R.t; } });
+    for (let i = s0; i < s0 + 70; i++) SEGS[i] && SEGS[i].objs.forEach((o) => { if (!o.gone && (o.t === "voc" || o.t === "drone" || o.t === "myth")) kill(o); });
     R.wave = 1; P.impact += 75;
   } else if (P.id === "ritika") {
     while (P.bag.length < 3) P.bag.push(pick(["water", "pain", "hu", "warm", "o2"]));
     near.forEach((r) => { if (r.bag.length < 3) { r.bag.push(pick(["water", "pain", "hu"])); P.impact += 50; } });
+    pals.forEach((r) => { MP.gift(r, pick(["water", "pain", "hu"])); P.impact += 50; });
     updateBag(); sfx.crystal();
   } else if (P.id === "malcolm") {
     for (const r of [P, ...near]) { r.stun = 0; r.trapped = 0; r.slow = 0; if (r.ai) r.seq = 0; r.boost = Math.max(r.boost, 2); }
     if (P.seq > 0 && state === "race") { /* the spleen card still teaches; Team Heal can't skip it */ }
-    P.impact += 50 * near.length;
+    P.impact += 50 * (near.length + pals.length);
+    if (pals.length) MP.heal(pals);
   } else if (P.id === "tasha") { P.autoClear = 2; }
   else if (P.id === "krystal") {
     P.z = Math.min(TRACK_LEN - SEG, P.z + 15 * SEG); P.stun = 0; P.trapped = 0; R.blink = 1;
@@ -740,7 +773,7 @@ function flash(col) { const f = $("flash"); f.style.background = col; f.style.op
 function buildProgress() {
   const el = $("prog"), total = TRACK_LEN; let html = "";
   ZONES.forEach((Z, zi) => { const a = (ZONE_START[zi] * SEG) / total * 100, w = (Z.len * SEG) / total * 100; html += `<div class="seg" style="left:${a}%;width:${w}%"></div>`; });
-  R.racers.forEach((r) => { html += `<div class="dot${r.ai ? "" : " me"}" data-id="${r.id}" style="background-image:url(img/faces/${r.id}.webp)"></div>`; });
+  R.racers.forEach((r) => { html += `<div class="dot${r === R.P ? " me" : r.human ? " pal" : ""}" data-id="${r.id}" style="background-image:url(img/faces/${r.id}.webp)"></div>`; });
   el.innerHTML = html;
 }
 function updateHud() {
@@ -761,7 +794,7 @@ function stepRacer(r, dt) {
   let target = MAXSPD * st.top;
   if (r.ai) {
     // rubber-banding keeps the pack close to the player
-    const gap = r.z - R.P.z;
+    const gap = r.z - (R.refZ || (R.P ? R.P.z : r.z));
     target *= gap > 6000 ? 0.86 : gap > 2500 ? 0.94 : gap > 800 ? 0.985 : gap < -6000 ? 1.07 : 1.01;
     target *= r.skill;
   }
@@ -797,9 +830,9 @@ function hitObjects(r, prevZ) {
 function onHit(r, o, s) {
   const P = R.P, me_ = r === P;
   if (me_ && (o.t === "voc" || o.t === "drone" || o.t === "myth") && !(o.hitBy && o.hitBy.has(r.id))) {
-    if (P.bust > 0) { o.gone = true; o.burst = R.t; P.impact += 25; impactPop(); sfx.zap(); R.shake = 0.2; return; }
-    if (P.shield > 0) { P.shield = 0; o.gone = true; o.burst = R.t; toast("🛡️ Shield blocked it!", 1200); sfx.zap(); return; }
-    if (o.t === "voc" && P.autoClear > 0) { P.autoClear--; o.gone = true; o.burst = R.t; P.impact += 100; impactPop(); sfx.treat(); flash("rgba(93,255,160,.35)"); toast("✨ Tasha cleared the blockage! +100", 1400); return; }
+    if (P.bust > 0) { kill(o); P.impact += 25; impactPop(); sfx.zap(); R.shake = 0.2; return; }
+    if (P.shield > 0) { P.shield = 0; kill(o); toast("🛡️ Shield blocked it!", 1200); sfx.zap(); return; }
+    if (o.t === "voc" && P.autoClear > 0) { P.autoClear--; kill(o); P.impact += 100; impactPop(); sfx.treat(); flash("rgba(93,255,160,.35)"); toast("✨ Tasha cleared the blockage! +100", 1400); return; }
   }
   if (o.t === "crystal") {
     const key = o; if (o.takenBy && o.takenBy.has(r.id)) return;
@@ -819,7 +852,7 @@ function onHit(r, o, s) {
     if (o.hitBy && o.hitBy.has(r.id)) return; (o.hitBy || (o.hitBy = new Set())).add(r.id);
     if (r.ai) {
       // AI Warriors treat a blockage if they carry a crystal and react in time
-      if (r.bag.length && Math.random() < 0.55) { r.bag.shift(); r.impact += 100; o.gone = true; o.burst = R.t; return; }
+      if (r.bag.length && Math.random() < 0.55) { r.bag.shift(); r.impact += 100; kill(o); return; }
       r.stun = 0.9; r.speed *= 0.3; return;
     }
     const k = r.kart === "gene" ? 0.3 : r.kart === "hydroxyurea" ? 0.5 : r.kart === "glutamine" ? 0.7 : 1;
@@ -875,9 +908,23 @@ function sharing(dt) {
   R.shareCool -= dt;
   const P = R.P;
   for (const r of R.racers) {
-    if (!r.ai) continue;
-    const near = Math.abs(r.z - P.z) < 420 && Math.abs(r.x - P.x) < 0.6;
+    if (r === P || r.left || (r.ai && r.remote) || r.finish != null) continue;
+    // a friend's kart arrives over the network a moment late, so "side by side" is a little looser
+    const near = r.remote ? Math.abs(r.z - P.z) < 1100 && Math.abs(r.x - P.x) < 0.8 : Math.abs(r.z - P.z) < 420 && Math.abs(r.x - P.x) < 0.6;
     r.nearT = near ? r.nearT + dt : 0;
+    if (r.remote && r.nearT > 0.7 && R.shareCool <= 0) {
+      // a friend racing on their own device: pass them a crystal if they're out
+      r.nearT = 0;
+      if (P.bag.length < 2 || (r.bagN || 0) > 0) continue;
+      R.shareCool = 12;
+      const t = P.bag.splice(P.bag.length - 1, 1)[0];
+      MP.gift(r, t); P.impact += 50; impactPop(50);
+      const C = CRYSTALS.find((c) => c.id === t);
+      toast(`You shared ${C.icon} ${C.name} with ${r.nick || r.name}! +50`, 2200);
+      warriorSay(P.id, "share", true); sfx.share(); updateBag();
+      break;
+    }
+    if (r.remote) continue;
     if (r.nearT > 0.7 && R.shareCool <= 0) {
       r.nearT = 0;
       const canGive = r.bag.length > 0 && P.bag.length < 3, canGet = P.bag.length > 0 && r.bag.length === 0;
@@ -1008,12 +1055,15 @@ function update(dt) {
   stepRacer(P, dt);
   hitObjects(P, prevZ);
 
+  // AI karts pace themselves against the human racers (all of them in a multiplayer race)
+  const hs = R.racers.filter((r) => r.human && !r.left && r.finish == null);
+  R.refZ = hs.length ? hs.reduce((a, r) => a + r.z, 0) / hs.length : P.z;
   for (const r of R.racers) {
-    if (!r.ai) continue;
-    const pz = r.z; aiThink(r, dt); stepRacer(r, dt); hitObjects(r, pz);
-    // bumping into the player
+    if (r === P || r.left) continue;
+    if (!r.remote) { const pz = r.z; aiThink(r, dt); stepRacer(r, dt); hitObjects(r, pz); }
+    // bumping into the player (karts driven on other devices only push you)
     if (Math.abs(r.z - P.z) < 160 && Math.abs(r.x - P.x) < 0.38) {
-      const push = Math.sign(P.x - r.x || 1) * 0.22; P.x += push; r.x -= push * 0.6; P.speed *= 0.97; if (Math.random() < 0.2) sfx.bump();
+      const push = Math.sign(P.x - r.x || 1) * 0.22; P.x += push; if (!r.remote) r.x -= push * 0.6; P.speed *= 0.97; if (Math.random() < 0.2) sfx.bump();
     }
   }
   sharing(dt);
@@ -1049,7 +1099,7 @@ function update(dt) {
   }
   // AI passes the player: an occasional cheeky comment
   for (const r of R.racers) {
-    if (!r.ai) continue;
+    if (r === P) continue;
     const wasBehind = r.lastRel < 0, isAhead = r.z > P.z;
     if (wasBehind && isAhead && Math.random() < 0.3) warriorSay(r.id, "pass");
     r.lastRel = r.z - P.z;
@@ -1057,7 +1107,7 @@ function update(dt) {
   if (P.z - prevZ > 0 && Math.random() < 0.002 && P.boost <= 0) { /* idle */ }
 
   // finish line
-  for (const r of R.racers) if (r.finish == null && r.z >= TRACK_LEN) {
+  for (const r of R.racers) if (r.finish == null && !r.remote && r.z >= TRACK_LEN) {
     r.finish = R.t;
     if (r === P) {
       sfx.win(); warriorSay(P.id, "win", true);
@@ -1073,6 +1123,17 @@ function update(dt) {
   else engineSet(0.2, R.endT > 2.5);
   R.shake = Math.max(0, R.shake - dt);
   updateHud();
+}
+
+// The big screen (no kart of its own). If it is also the room's host it runs the AI Warriors.
+function watchStep(dt) {
+  const hs = R.racers.filter((r) => r.human && !r.left && r.finish == null);
+  if (hs.length) R.refZ = hs.reduce((a, r) => a + r.z, 0) / hs.length;
+  for (const r of R.racers) {
+    if (!r.ai || r.remote) continue;
+    const pz = r.z; aiThink(r, dt); stepRacer(r, dt); hitObjects(r, pz);
+    if (r.finish == null && r.z >= TRACK_LEN) r.finish = R.t;
+  }
 }
 
 /* ================= rendering ================= */
@@ -1095,8 +1156,8 @@ function drawBackdrop(zi, blendNext) {
     const vp = Z.vp || 0.55;
     if (h * vp < horizon + 10) { h = (horizon + 10) / vp; w = h * asp; }
     const slack = (w - W) / 2;
-    const off = R ? clamp(R.bgX, -slack, slack) : 0;
-    const x = (W - w) / 2 - off, y = horizon - h * vp + (R ? R.pulse * 6 * DPR : 0);
+    const off = V ? clamp(V.bgX || 0, -slack, slack) : 0;
+    const x = (W - w) / 2 - off, y = horizon - h * vp + (R ? (R.pulse || 0) * 6 * DPR : 0);
     ctx.globalAlpha = alpha; ctx.drawImage(im, x, y, w, h); ctx.globalAlpha = 1;
   };
   const Z = ZONES[zi];
@@ -1140,10 +1201,23 @@ function texStrip(s, p1, p2, z1, z2, top, bottom, Z) {
   return true;
 }
 
+// The camera follows one racer (V). Solo: your own kart, full screen. The big
+// screen draws every human racer's camera into its own panel (split screen).
+let V = null;
 function render() {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   if (!R) { ctx.fillStyle = "#12040e"; ctx.fillRect(0, 0, W, H); return; }
-  const P = R.P;
+  if (!R.P) { if (MP) MP.renderSplit(); return; }
+  renderView(R.P, 0, 0, W, H);
+}
+function renderView(view, vx, vy, vw, vh) {
+  const FW = W, FH = H;
+  W = vw; H = vh; V = view;
+  ctx.save(); ctx.translate(vx, vy); ctx.beginPath(); ctx.rect(0, 0, vw, vh); ctx.clip();
+  try { drawView(); } finally { ctx.restore(); W = FW; H = FH; }
+}
+function drawView() {
+  const P = V, mine = V === R.P;
   const base = segAt(P.z), basePct = (P.z % SEG) / SEG;
   const camZ = P.z; // camera sits CAM_BACK behind the player
   const playerY = lerp(base.p1.y, base.p2.y, basePct);
@@ -1151,14 +1225,14 @@ function render() {
   // look along the slope ahead (like a real camera following the road)
   const a = SEGS[base.i], b = SEGS[Math.min(SEGS.length - 1, base.i + 14)];
   const ahead = (b.p2.y - a.p1.y) / (b.p2.z - a.p1.z);
-  R.pitch = lerp(R.pitch || 0, ahead * 0.8, 0.08); PITCH = R.pitch;
+  P.pitch = lerp(P.pitch || 0, ahead * 0.8, 0.08); PITCH = P.pitch;
   // backdrop drifts with the curves
-  R.bgX = R.bgX * 0.985 + base.curve * (P.speed / MAXSPD) * 6 * DPR;
+  P.bgX = (P.bgX || 0) * 0.985 + base.curve * (P.speed / MAXSPD) * 6 * DPR;
   // blend into the next zone's backdrop near a boundary
   const zi = base.zi, nextStart = ZONE_START[zi + 1];
   let blend = null;
   if (nextStart != null) { const d = nextStart - base.i; if (d < 60) blend = { zi: zi + 1, a: 1 - d / 60 }; }
-  if (R.shake > 0) ctx.translate((Math.random() - 0.5) * 12 * DPR * R.shake, (Math.random() - 0.5) * 8 * DPR * R.shake);
+  if (mine && R.shake > 0) ctx.translate((Math.random() - 0.5) * 12 * DPR * R.shake, (Math.random() - 0.5) * 8 * DPR * R.shake);
   drawBackdrop(zi, blend);
 
   let maxy = H, x = 0, dx = -(base.curve * basePct);
@@ -1213,7 +1287,7 @@ function render() {
   }
   // sprites and racers, back to front
   const racersBySeg = new Map();
-  for (const r of R.racers) { if (r === P) continue; const i = Math.floor(r.z / SEG); if (!racersBySeg.has(i)) racersBySeg.set(i, []); racersBySeg.get(i).push(r); }
+  for (const r of R.racers) { if (r === P || r.left) continue; const i = Math.floor(r.z / SEG); if (!racersBySeg.has(i)) racersBySeg.set(i, []); racersBySeg.get(i).push(r); }
   for (let k = drawn.length - 1; k >= 0; k--) {
     const s = drawn[k], p = s.p1s;
     for (const d of s.sprites) drawDeco(d, s, p);
@@ -1221,9 +1295,9 @@ function render() {
     const rs = racersBySeg.get(s.i);
     if (rs) for (const r of rs) drawRacer(r, s);
   }
-  drawShots();
+  if (mine) drawShots();
   drawPlayer();
-  drawPowerFx();
+  if (mine) drawPowerFx();
   // speed lines while boosting
   if (P.boost > 0) {
     ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.lineWidth = 2 * DPR;
@@ -1268,7 +1342,7 @@ function drawDeco(d, s) {
       ctx.fillStyle = "rgba(8,20,34,.78)"; ctx.fillRect(cx - tw / 2, ty, tw, 17 * DPR);
       ctx.fillStyle = "#bff6ff"; ctx.fillText(name, cx, ty + 12.5 * DPR);
     }
-    if (box.w > 110 * DPR) spotCell(d.kind);
+    if (box.w > 110 * DPR && V === R.P) spotCell(d.kind);
   }
 }
 function drawObj(o, s) {
@@ -1280,7 +1354,7 @@ function drawObj(o, s) {
     }
     return;
   }
-  if (o.t === "crystal" && o.takenBy && o.takenBy.has(R.P.id)) return;
+  if (o.t === "crystal" && o.takenBy && o.takenBy.has(V.id)) return;
   const name = { crystal: "crystal", boost: "boost", voc: "voc", drone: "drone", myth: "myth" }[o.t];
   const im = img(`img/obj/${name}.webp`); if (!ready(im)) return;
   const bob = o.t === "crystal" ? 120 + Math.sin(R.t * 4 + s.i) * 60 : o.t === "drone" ? 650 + Math.sin(R.t * 2 + s.i) * 90 : 0;
@@ -1351,9 +1425,11 @@ function drawRacer(r, s) {
   // name tag
   if (w > 40 * DPR) {
     ctx.font = `${Math.round(11 * DPR)}px "Lilita One",sans-serif`; ctx.textAlign = "center";
-    ctx.fillStyle = "rgba(0,0,0,.55)"; const tw = ctx.measureText(r.name).width + 10 * DPR;
+    const tag = r.nick ? `${r.nick} · ${r.name}` : r.name;
+    ctx.fillStyle = r.nick ? "rgba(40,10,50,.8)" : "rgba(0,0,0,.55)"; const tw = ctx.measureText(tag).width + 10 * DPR;
     ctx.fillRect(cx - tw / 2, by - w * 0.95 - 14 * DPR, tw, 15 * DPR);
-    ctx.fillStyle = r.color; ctx.fillText(r.name, cx, by - w * 0.95 - 3 * DPR);
+    if (r.nick) { ctx.strokeStyle = r.color; ctx.lineWidth = 1.5 * DPR; ctx.strokeRect(cx - tw / 2, by - w * 0.95 - 14 * DPR, tw, 15 * DPR); }
+    ctx.fillStyle = r.color; ctx.fillText(tag, cx, by - w * 0.95 - 3 * DPR);
   }
   if (r.trapped > 0) laserNet(cx, by, w, Math.min(1, r.trapped * 3), by - w * 1.6);
   if (r.seq > 0) { ctx.font = `${Math.round(18 * DPR)}px sans-serif`; ctx.fillText("🌀", cx, by - w * 1.05 - 16 * DPR); }
@@ -1406,9 +1482,9 @@ function drawPowerFx() {
   ctx.restore();
 }
 function drawPlayer() {
-  const P = R.P, roadW = (CAM_DEPTH / CAM_BACK) * ROAD * W / 2, w = Math.min(roadW * KART_W, H * (H < 700 * DPR ? 0.37 : 0.42)), cx = W / 2, by = H * 0.985;
+  const P = V, roadW = (CAM_DEPTH / CAM_BACK) * ROAD * W / 2, w = Math.min(roadW * KART_W, H * (H < 700 * DPR ? 0.37 : 0.42)), cx = W / 2, by = H * 0.985;
   const bounce = Math.sin(R.t * 18) * (P.speed / MAXSPD) * 2 * DPR;
-  const tilt = R.steer * 0.06;
+  const tilt = V === R.P ? R.steer * 0.06 : clamp(((P.x - (P.prevX ?? P.x)) * 40), -1, 1) * 0.06; P.prevX = P.x;
   // boost flames
   if (P.boost > 0) {
     const g = ctx.createRadialGradient(cx, by - w * 0.05, 0, cx, by - w * 0.05, w * 0.45);
@@ -1432,8 +1508,9 @@ let last = performance.now();
 function loop(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   if (state === "race" && R) update(dt);
-  else if (state === "count" && R) { R.t += 0; }
-  if (state === "race" || state === "count" || state === "card" || state === "pause") render();
+  else if (state === "watch" && R) { R.t += dt; watchStep(dt); }
+  if (MP && MP.live && R) MP.step(dt);
+  if (state === "race" || state === "count" || state === "card" || state === "pause" || state === "watch") render();
   else if (state === "results") render();
   requestAnimationFrame(loop);
 }
@@ -1441,18 +1518,21 @@ requestAnimationFrame(loop);
 
 /* ================= screens ================= */
 // Title → Warrior → ride → intro film (skippable) → countdown → race
-const SCREENS = ["title", "pickW", "pickK", "pickB", "film", "card", "pause", "results"];
+const SCREENS = ["title", "pickW", "pickK", "pickB", "film", "card", "pause", "results", "mpMenu", "lobby"];
 function show(id) {
   SCREENS.forEach((s) => $(s).classList.toggle("hidden", s !== id));
   $("hud").classList.toggle("hidden", !["race", "count", "card", "pause"].includes(id) && id !== "hud");
 }
 function go(id) {
   sfx.tap();
+  // choosing a Warrior or ride for a multiplayer race returns to the lobby
+  if (MP && MP.picking && (id === "title" || id === "pickB")) id = "lobby";
   if (id === "pickW") buildWarriors();
   if (id === "pickK") buildKarts();
   if (id === "pickB") buildBoards();
   state = id; show(id); engineStop();
   if (id === "title") showBest();
+  if (id === "lobby" && MP) MP.showLobby();
 }
 document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => go(b.dataset.go)));
 document.querySelectorAll("[data-exit]").forEach((b) => b.addEventListener("click", () => { music.pause(); engineStop(); post({ type: "exit" }); if (!EMBED) go("title"); }));
@@ -1469,8 +1549,10 @@ const ordinal = (n) => n + (["th", "st", "nd", "rd"][(n % 100 > 10 && n % 100 < 
 
 // step 1: the Warrior
 function buildWarriors() {
-  $("warriors").innerHTML = WARRIORS.map((w) => `<button class="w-card${w.id === me.warrior ? " on" : ""}" data-w="${w.id}" style="--wc:${w.color}"><img src="img/faces/${w.id}.webp" alt=""><b>${w.name}</b></button>`).join("");
-  $("warriors").querySelectorAll("[data-w]").forEach((b) => b.addEventListener("click", () => {
+  // in a multiplayer lobby, Warriors a friend already picked are taken
+  const taken = MP && MP.picking ? MP.takenBy() : {};
+  $("warriors").innerHTML = WARRIORS.map((w) => `<button class="w-card${w.id === me.warrior ? " on" : ""}${taken[w.id] ? " taken" : ""}" data-w="${w.id}" style="--wc:${w.color}"${taken[w.id] ? " disabled" : ""}><img src="img/faces/${w.id}.webp" alt=""><b>${w.name}</b>${taken[w.id] ? `<small class="by">${taken[w.id].replace(/[<>&"]/g, "")}</small>` : ""}</button>`).join("");
+  $("warriors").querySelectorAll("[data-w]:not([disabled])").forEach((b) => b.addEventListener("click", () => {
     me.warrior = b.dataset.w; store.set("wt-race-warrior", me.warrior); sfx.tap(); warriorSay(me.warrior, "go", true); buildWarriors();
   }));
   const W_ = WARRIORS.find((w) => w.id === me.warrior);
@@ -1544,20 +1626,21 @@ function startRace(withFilm = false) {
 }
 function countdown() {
   state = "count"; show("hud");
-  ["title", "pickW", "pickK", "pickB", "film", "results"].forEach((s) => $(s).classList.add("hidden"));
+  ["title", "pickW", "pickK", "pickB", "film", "results", "mpMenu", "lobby"].forEach((s) => $(s).classList.add("hidden"));
   $("hud").classList.remove("hidden");
-  engineStart();
+  const P = R.P;
+  if (P) engineStart();
   setTrack(opts.track); setDuck(false);
   if (opts.music) { music.currentTime = 0; music.play().catch(() => {}); }
   const el = $("count"); el.classList.remove("hidden");
-  mercySay("count", true);
+  if (P) mercySay("count", true);
   let n = 3;
   const tick = () => {
     if (n > 0) { el.textContent = n; sfx.beep(); n--; setTimeout(tick, 900); }
     else {
-      el.textContent = "GO!"; sfx.go(); state = "race"; last = performance.now();
-      warriorSay(R.P.id, "go", true);
-      R.racers.forEach((r) => { r.skill = r.ai ? 0.92 + Math.random() * 0.08 : 1; r.dodge = 0.5 + Math.random() * 0.35; r.lastRel = r.z - R.P.z; });
+      el.textContent = "GO!"; sfx.go(); state = P ? "race" : "watch"; last = performance.now();
+      if (P) warriorSay(P.id, "go", true);
+      R.racers.forEach((r) => { r.skill = r.ai ? 0.92 + Math.random() * 0.08 : 1; r.dodge = 0.5 + Math.random() * 0.35; r.lastRel = r.z - (P ? P.z : 0); });
       setTimeout(() => el.classList.add("hidden"), 700);
     }
   };
@@ -1577,15 +1660,23 @@ $("restart").addEventListener("click", () => { $("pause").classList.add("hidden"
 ["Music", "Sfx", "Voice"].forEach((k) => $("opt" + k).addEventListener("change", (e) => { opts[k.toLowerCase()] = e.target.checked; saveOpts(); if (k === "Music" && !opts.music) music.pause(); }));
 document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); });
 
+// racers still on the road finish at their current pace (an estimate until a friend really crosses the line)
+const finOf = (r) => r.finish ?? R.t + (TRACK_LEN - r.z) / Math.max(MAXSPD * 0.6, r.speed);
+function fillResults() {
+  const byPlace = [...R.racers].filter((r) => !r.left).sort((a, b) => finOf(a) - finOf(b));
+  const byImpact = [...R.racers].filter((r) => !r.left).sort((a, b) => b.impact - a.impact);
+  const row = (r, i, val) => `<li class="${r === R.P ? "me" : r.human ? "pal" : ""}"><span class="n">${i + 1}</span><img src="img/faces/${r.id}.webp" alt=""><span>${r.nick ? `<b class="nick">${r.nick}</b> ` : ""}${r.name}</span><b>${val}</b></li>`;
+  $("resPlace").innerHTML = byPlace.map((r, i) => row(r, i, r.finish == null && r.human && r.remote ? "racing…" : fmtTime(finOf(r)))).join("");
+  $("resImpact").innerHTML = byImpact.map((r, i) => row(r, i, r.impact + " 💎")).join("");
+  return { byPlace, byImpact };
+}
 function showResults() {
   state = "results"; engineStop();
-  // racers still on the road finish at their current pace
-  for (const r of R.racers) if (r.finish == null) r.finish = R.t + (TRACK_LEN - r.z) / Math.max(MAXSPD * 0.6, r.speed);
-  const byPlace = [...R.racers].sort((a, b) => a.finish - b.finish);
-  const byImpact = [...R.racers].sort((a, b) => b.impact - a.impact);
-  const row = (r, i, val) => `<li class="${r.ai ? "" : "me"}"><span class="n">${i + 1}</span><img src="img/faces/${r.id}.webp" alt=""><span>${r.name}</span><b>${val}</b></li>`;
-  $("resPlace").innerHTML = byPlace.map((r, i) => row(r, i, fmtTime(r.finish))).join("");
-  $("resImpact").innerHTML = byImpact.map((r, i) => row(r, i, r.impact + " 💎")).join("");
+  for (const r of R.racers) if (r.finish == null && !(r.human && r.remote)) r.finish = finOf(r);
+  const { byPlace, byImpact } = fillResults();
+  $("resLearn").classList.toggle("hidden", !R.P);
+  if (MP && MP.live) MP.onResults();
+  if (!R.P) { $("resHead").textContent = "Race complete! 🏁"; $("resNote").textContent = "Impact points come from treating blockages, answering Warrior Cards, sharing crystals and boosts."; show("results"); return; }
   const place = byPlace.indexOf(R.P) + 1, iplace = byImpact.indexOf(R.P) + 1;
   $("resHead").textContent = place === 1 && iplace === 1 ? "Double champion! 🏆🏆" : place === 1 ? "You won the race! 🏁" : iplace === 1 ? "Most impact! 💎" : `${ordinal(place)} place!`;
   $("resNote").textContent = iplace === 1
@@ -1599,12 +1690,12 @@ function showResults() {
   const myths = [...R.myths].slice(0, 2).map((i) => `<li>🛡️ <b>Myth busted:</b> ${MYTHS[i][1]}</li>`).join("");
   $("resLearn").innerHTML = `<h3>📘 What you learned</h3>${cells ? `<div class="cells">${cells}</div>` : ""}<ul>${crys}${myths}${facts.slice(0, 2).map((f) => `<li>🩸 ${f}</li>`).join("")}</ul>`;
   const best = store.get("wt-race-best", null);
-  if (!best || place < best.place || (place === best.place && R.P.impact > best.impact)) store.set("wt-race-best", { place, impact: R.P.impact });
+  if (!(MP && MP.live) && (!best || place < best.place || (place === best.place && R.P.impact > best.impact))) store.set("wt-race-best", { place, impact: R.P.impact });
   show("results");
   music.pause();
 }
 const fmtTime = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-$("again").addEventListener("click", () => startRace(false));
+$("again").addEventListener("click", () => { if (MP && MP.live) MP.again(); else startRace(false); });
 
 /* ================= boot ================= */
 ["img/bg_marrow.webp", "img/bg_vessel.webp", "img/obj/voc.webp", "img/obj/crystal.webp", "img/obj/boost.webp", "img/obj/drone.webp", "img/obj/myth.webp", "img/obj/arch.webp"].forEach(img);

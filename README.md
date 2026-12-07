@@ -13,3 +13,11 @@ Six 1-minute character lessons (ACS, stroke signs, fever, spleen, pain crisis pl
 ## Crisis Watch 2.0 (v8)
 
 Personal pain-crisis forecast from smartwatch data (Apple Health export, CSV, typed-in readings or demo data), app data and the warrior's own triggers, with weather triggers and alerts. Draft model `cw-0.1-heuristic`, not validated. It is a research feature.
+
+## Bloodstream Rush multiplayer (race/mp.js)
+
+"Race with friends" on the Bloodstream Rush title screen. One phone creates a room and gets a 4-letter code; up to 4 friends join from their own phones, each with their own profile name, Warrior and ride. AI Warriors fill the other karts. A TV or laptop can join as the big screen and shows every racer's view in split screen with live places and a standings panel.
+
+Devices connect peer to peer (WebRTC through PeerJS, loaded only when multiplayer is opened). The room creator runs the AI karts and relays positions about 10 times a second. Cleared blockages, shared crystals, Ritika's Crystal Shower and Malcolm's Team Heal reach friends on other devices. Needs an internet connection; solo racing still works offline.
+
+Test on one computer with several tabs: open `race/index.html?mplocal` (tabs talk through BroadcastChannel instead of the internet).
