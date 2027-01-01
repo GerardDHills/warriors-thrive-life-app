@@ -1,51 +1,309 @@
 {
- "updated": "2026-11-19",
+ "updated": "2027-01-01",
  "note": "Plain-language summaries of new sickle cell research. Written with AI help from the published abstracts; reviewed by the Warriors Thrive care team before posting. Every item links to the original paper.",
  "items": [
   {
-   "id": "casgevy-age-2",
-   "date": "2026-09-10",
-   "tag": "New treatment",
-   "topic": "Gene therapy",
-   "title": "Gene therapy is now allowed for kids as young as 2",
+   "id": "malaria-hprime",
+   "date": "2026-12-13",
+   "tag": "Good news",
+   "topic": "Infections",
+   "title": "A weekly malaria medicine kept more kids out of the hospital",
    "kid": {
-    "headline": "A new kind of treatment can now be used for younger kids.",
+    "headline": "Malaria is an infection from mosquito bites. It is very dangerous for kids with sickle cell.",
     "body": [
-     "Gene therapy fixes your own blood-making cells so they make a healthier kind of hemoglobin (the part of blood that carries oxygen).",
-     "Doctors tried it in kids 5 to 11 years old. All 8 kids who were watched for more than a year stopped having bad pain crises.",
-     "It is a big treatment. Kids stay in the hospital for weeks and get very strong medicine first. Every kid had at least one serious side effect.",
-     "It is not right for everyone. Your doctor can tell you if it might be right for you."
+     "In Uganda, doctors compared two medicines that help stop malaria: one taken every week and one taken every month.",
+     "Kids on the weekly medicine went to the hospital for malaria less than half as often.",
+     "If your family travels to a place with malaria, ask your doctor about medicine before you go. Bug spray and bed nets help too!"
     ]
    },
    "family": {
-    "headline": "The FDA expanded Casgevy (exa-cel) to children 2 years and older with frequent pain crises.",
+    "headline": "H-PRIME: weekly dihydroartemisinin-piperaquine beat monthly sulfadoxine-pyrimethamine for malaria prevention.",
     "body": [
-     "On July 1, 2026, the FDA approved Casgevy for children with sickle cell disease starting at age 2, if they have repeated pain crises. Before, it was only for people 12 and older.",
-     "In the children's study, 11 kids aged 5 to 11 got the treatment. All 8 who had been followed for at least 16 months had no severe pain crises.",
-     "Before the treatment, children get strong chemotherapy (busulfan) to make room for the edited cells. Every child had at least one serious side effect. One child in the thalassemia part of the study died from a liver problem caused by the chemotherapy.",
-     "Gene therapy means a long hospital stay, can affect the ability to have children later, and is done only at certain centers. Ask your hematologist whether it is worth talking about for your child."
+     "1,801 children aged 1 to 10 with sickle cell anemia in eastern Uganda were assigned to weekly dihydroartemisinin-piperaquine or the usual monthly sulfadoxine-pyrimethamine. They were followed for about 21 months.",
+     "Hospital stays for malaria: about 7 per 100 children each year on the weekly medicine, compared with about 16 per 100 on the monthly one (120 vs 260 stays). The trial stopped this comparison early because the result was so clear.",
+     "Hospital stays for any reason also went down, to about 7 for every 10. In 200 children who had heart tracings (ECGs), no important heart safety problem was found. Deaths were not clearly different.",
+     "This matters most where malaria is common. If you travel to a malaria area, see a travel clinic or your hematologist well before the trip."
+    ]
+   },
+   "picture": {
+    "type": "count",
+    "icon": "germ",
+    "caption": "Malaria hospital stays per 100 children in a year (about)",
+    "rows": [
+     {
+      "label": "Weekly medicine",
+      "n": 7
+     },
+     {
+      "label": "Monthly medicine",
+      "n": 16
+     }
+    ]
+   },
+   "ask": "If we travel somewhere with malaria, what medicine should I take to prevent it?",
+   "source": {
+    "journal": "Lancet",
+    "pub": "2026 Dec 13",
+    "doi": "10.1016/S0140-6736(26)02410-4",
+    "pmid": "43181264",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43181264/"
+   }
+  },
+  {
+   "id": "red-cell-exchange-carre",
+   "date": "2026-12-12",
+   "tag": "New evidence",
+   "topic": "Transfusions",
+   "adultOnly": true,
+   "title": "Monthly blood exchanges meant fewer emergency visits for high-risk adults",
+   "kid": {
+    "headline": "A study looked at adults with sickle cell who also have heart-lung or kidney problems.",
+    "body": [
+     "Some of them got a blood exchange every month. A machine takes out sickle blood and puts in healthy donor blood.",
+     "People who got the exchanges needed fewer emergency visits to the hospital.",
+     "This study was only in adults with extra health problems. Your care team decides if transfusions are right for you."
+    ]
+   },
+   "family": {
+    "headline": "SCD-CARRE: monthly red-cell exchange lowered emergency visits or death in high-risk adults.",
+    "body": [
+     "173 adults with sickle cell disease and pulmonary hypertension or chronic kidney disease got monthly red-cell exchange plus usual care, or usual care alone, for 13 months.",
+     "Emergency visits (hospital, ER, or infusion center) or death happened about 2 times per person per year with exchange, compared with about 3.5 times with usual care. That is about 7 events for every 10 with usual care.",
+     "With exchange, about 2 out of 10 parts of the blood's hemoglobin were the abnormal kind (sickle or C), compared with about 7 out of 10 with usual care. The middle hemoglobin level was 9.3 g/dL with exchange and 8.0 g/dL with usual care.",
+     "Exchange transfusion takes regular visits and needs good veins or a port. Ask your hematologist whether it could help if you have heart, lung, or kidney problems."
     ]
    },
    "picture": {
     "type": "icons",
-    "of": 8,
-    "caption": "Kids followed at least 16 months",
+    "of": 10,
+    "caption": "Emergency visits or deaths, for every 10 with usual care",
     "rows": [
      {
-      "label": "No severe pain crises",
-      "n": 8,
+      "label": "Usual care",
+      "n": 10
+     },
+     {
+      "label": "Monthly exchange",
+      "n": 6.6,
       "tone": "good"
      }
     ]
    },
-   "ask": "Could gene therapy (Casgevy) be an option for me someday?",
+   "ask": "With my heart, lung, or kidney tests, would monthly exchange transfusions help me?",
    "source": {
     "journal": "N Engl J Med",
-    "pub": "2026 Sep 10",
-    "doi": "10.1056/NEJMoa2603387",
-    "pmid": "42274009",
-    "extra": "FDA approval July 1, 2026",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/42274009/"
+    "pub": "2026 Dec 12",
+    "doi": "10.1056/NEJMoa2606549",
+    "pmid": "43183201",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43183201/"
+   }
+  },
+  {
+   "id": "etavopivat-hibiscus",
+   "date": "2026-12-11",
+   "tag": "Early result",
+   "topic": "Medicines",
+   "title": "A once-a-day pill raised blood counts in an early study",
+   "kid": {
+    "headline": "Scientists tested a pill called etavopivat in teens and adults.",
+    "body": [
+     "Etavopivat helps red blood cells have more energy, so they may last longer and sickle less.",
+     "After 12 weeks, about 5 out of 10 people on the pill had their blood count go up a lot. On the fake pill, it was less than 1 out of 10.",
+     "People on the pill had about 1 pain crisis in a year. People on the fake pill had about 2. The study was small, so doctors are not sure yet.",
+     "A bigger study is going on now. This medicine is not available for sickle cell yet."
+    ]
+   },
+   "family": {
+    "headline": "HIBISCUS (phase 2): etavopivat improved hemoglobin at 12 weeks, with a possible drop in pain crises.",
+    "body": [
+     "60 people aged 12 to 65 (53 adults and 7 teens) at 30 hospitals in 8 countries took etavopivat (200 mg or 400 mg) or a placebo once a day for 52 weeks. Everyone had 2 to 10 pain crises in the year before.",
+     "At week 12, hemoglobin rose by more than 1 g/dL in 11 of 21 people on 200 mg, 9 of 20 on 400 mg, and 1 of 19 on placebo.",
+     "Over the year, there were about 1 pain crisis per person on either dose and about 2 on placebo. At week 24, the hemoglobin difference was smaller and could have been chance.",
+     "Serious side effects happened in 5 people on 200 mg, 4 on 400 mg, and 3 on placebo. The 400 mg dose is now being tested in a larger phase 3 study. Studies in younger children are listed in the Trials section."
+    ]
+   },
+   "picture": {
+    "type": "icons",
+    "of": 10,
+    "caption": "Blood count went up a lot by week 12",
+    "rows": [
+     {
+      "label": "Etavopivat 200 mg",
+      "n": 5.2,
+      "tone": "good"
+     },
+     {
+      "label": "Placebo",
+      "n": 0.5
+     }
+    ]
+   },
+   "ask": "Could a study of etavopivat or a similar new pill be a good fit for me?",
+   "source": {
+    "journal": "Lancet Haematol",
+    "pub": "2027 Jan",
+    "doi": "10.1016/S2352-3026(26)00302-9",
+    "pmid": "43172227",
+    "extra": "Published online Dec 11, 2026",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43172227/"
+   }
+  },
+  {
+   "id": "arginine-meta-analysis",
+   "date": "2026-12-07",
+   "tag": "Mixed results",
+   "topic": "Pain",
+   "title": "Pooled studies hint arginine may shorten pain crises in kids",
+   "kid": {
+    "headline": "Arginine is a building block of protein. Doctors have tested it for pain crises.",
+    "body": [
+     "Scientists put 7 studies of kids and teens together to see the big picture.",
+     "Kids who got arginine had pain crises that ended about 14 hours sooner, and left the hospital about 1 day sooner.",
+     "But one big study by itself found it did not help. So doctors still aren't sure. Keep following your pain plan."
+    ]
+   },
+   "family": {
+    "headline": "A meta-analysis of 7 trials suggests adjunctive arginine may help, but the evidence is still mixed.",
+    "body": [
+     "Researchers combined 7 studies with 541 children and young people (ages 0 to 21) in the hospital for pain crises, comparing arginine (IV or by mouth) with placebo or usual care.",
+     "With arginine, pain crises ended about 14 hours sooner, hospital stays were about 1 day shorter, and pain scores were a little lower.",
+     "Total opioid pain medicine and serious side effects were not different. One of the trials (the large STArT trial covered earlier in this feed) was stopped early because arginine did not help.",
+     "Arginine is not a standard treatment for pain crises. The authors suggest future studies focus on groups such as acute chest syndrome."
+    ]
+   },
+   "picture": null,
+   "ask": "What does the latest research on arginine mean for my pain plan?",
+   "source": {
+    "journal": "JAMA Pediatr",
+    "pub": "2026 Dec 7",
+    "doi": "10.1001/jamapediatrics.2026.5712",
+    "pmid": "43147586",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43147586/"
+   }
+  },
+  {
+   "id": "mri-silent-stroke-screening",
+   "date": "2026-11-17",
+   "tag": "Check-up",
+   "topic": "Brain",
+   "title": "Few people with sickle cell get the brain MRI experts recommend",
+   "kid": {
+    "headline": "A silent stroke is a tiny hurt spot in the brain that you might not notice.",
+    "body": [
+     "An MRI takes detailed pictures of the brain and can find silent strokes. Experts say kids with sickle cell should get one.",
+     "A big study found only about 1 out of 10 people with sickle cell had a brain MRI in almost 10 years.",
+     "Ask your care team if it's time for your brain MRI."
+    ]
+   },
+   "family": {
+    "headline": "Brain MRI screening for silent cerebral infarcts is recommended but rarely done.",
+    "body": [
+     "In 2020, the American Society of Hematology strongly recommended brain MRI screening for silent strokes in children with sickle cell anemia (HbSS or HbS-beta-zero thalassemia), and suggested it for adults.",
+     "At 11 sickle cell programs, fewer than 1 in 8 of 6,959 patients had a brain MRI between 2015 and 2024. Adult-only programs did it even less.",
+     "Clinicians supported screening but named barriers: unclear expectations, family readiness, clinic staffing, and insurance or policy issues.",
+     "Silent strokes can affect learning and school. If your child has HbSS or HbS-beta-zero and hasn't had a brain MRI, ask about it."
+    ]
+   },
+   "picture": {
+    "type": "icons",
+    "of": 10,
+    "caption": "Had a brain MRI, 2015 to 2024",
+    "rows": [
+     {
+      "label": "Patients",
+      "n": 1.2
+     }
+    ]
+   },
+   "ask": "Have I had a brain MRI to check for silent strokes? If not, when should I?",
+   "source": {
+    "journal": "Blood Adv",
+    "pub": "2026 Nov 17",
+    "doi": "10.1182/bloodadvances.2026021489",
+    "pmid": "43046963",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43046963/"
+   }
+  },
+  {
+   "id": "inhaled-steroids",
+   "date": "2026-11-02",
+   "tag": "Safety",
+   "topic": "Lungs",
+   "adultOnly": true,
+   "title": "Don't use a steroid inhaler long-term without an asthma diagnosis",
+   "kid": {
+    "headline": "A study in adults looked at steroid inhalers for coughing and wheezing.",
+    "body": [
+     "Some adults with sickle cell cough and wheeze but don't have asthma.",
+     "Using a steroid inhaler every day for almost a year did not help them, and a blood test for sickle cell stress got worse.",
+     "If you cough or wheeze a lot, tell your care team so they can find out why."
+    ]
+   },
+   "family": {
+    "headline": "Long-term inhaled mometasone did not help adults with cough and wheeze but no asthma.",
+    "body": [
+     "77 adults with sickle cell disease who had cough and wheeze, but not asthma, used a steroid inhaler (mometasone) or a placebo inhaler every day for 48 weeks.",
+     "A blood marker of how severe sickle cell disease is went up (got worse) by about 42% in the steroid group compared with placebo. Other results also tended to favor placebo.",
+     "The researchers advise against long-term steroid inhalers for people with sickle cell disease unless they have a confirmed asthma diagnosis.",
+     "If you use an inhaler, don't stop on your own. Ask your care team whether you have asthma and whether you still need it."
+    ]
+   },
+   "picture": null,
+   "ask": "Do I really have asthma, and do I still need my inhaler?",
+   "source": {
+    "journal": "JAMA Netw Open",
+    "pub": "2026 Nov 2",
+    "doi": "10.1001/jamanetworkopen.2026.42232",
+    "pmid": "43007675",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43007675/"
+   }
+  },
+  {
+   "id": "hydroxyurea-infections-reach",
+   "date": "2026-11-01",
+   "tag": "Good news",
+   "topic": "Hydroxyurea",
+   "title": "Hydroxyurea does not raise the chance of infections",
+   "kid": {
+    "headline": "Some people worried hydroxyurea might make kids get sick more. It doesn't.",
+    "body": [
+     "Doctors watched 606 kids aged 1 to 10 in Africa for several years while they took hydroxyurea.",
+     "Kids did not get more infections on hydroxyurea. They actually got fewer colds, chest infections, and skin infections.",
+     "On the full dose, kids had about half as many of these infections as before they started.",
+     "That's one more reason to keep taking your hydroxyurea every day!"
+    ]
+   },
+   "family": {
+    "headline": "In the REACH study, infections went down, not up, during hydroxyurea treatment.",
+    "body": [
+     "606 children aged 1 to 10 in Angola, DR Congo, Kenya, and Uganda were followed through every phase of hydroxyurea treatment.",
+     "Infections other than malaria went down as children moved to the full dose. At the full dose, there were about 5 infections for every 10 before treatment.",
+     "Serious infections also went down.",
+     "This is reassuring for families worried that hydroxyurea weakens the immune system. Keep giving it every day, and still call right away for any fever."
+    ]
+   },
+   "picture": {
+    "type": "count",
+    "caption": "Infections (not malaria), for every 10 before hydroxyurea",
+    "icon": "germ",
+    "rows": [
+     {
+      "label": "Before hydroxyurea",
+      "n": 10
+     },
+     {
+      "label": "On full dose",
+      "n": 5
+     }
+    ]
+   },
+   "ask": "Am I on the best dose of hydroxyurea for me?",
+   "source": {
+    "journal": "Lancet Haematol",
+    "pub": "2026 Nov",
+    "doi": "10.1016/S2352-3026(26)00246-2",
+    "pmid": "42843398",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42843398/"
    }
   },
   {
@@ -147,54 +405,6 @@
    }
   },
   {
-   "id": "hydroxyurea-infections-reach",
-   "date": "2026-11-01",
-   "tag": "Good news",
-   "topic": "Hydroxyurea",
-   "title": "Hydroxyurea does not raise the chance of infections",
-   "kid": {
-    "headline": "Some people worried hydroxyurea might make kids get sick more. It doesn't.",
-    "body": [
-     "Doctors watched 606 kids aged 1 to 10 in Africa for several years while they took hydroxyurea.",
-     "Kids did not get more infections on hydroxyurea. They actually got fewer colds, chest infections, and skin infections.",
-     "On the full dose, kids had about half as many of these infections as before they started.",
-     "That's one more reason to keep taking your hydroxyurea every day!"
-    ]
-   },
-   "family": {
-    "headline": "In the REACH study, infections went down, not up, during hydroxyurea treatment.",
-    "body": [
-     "606 children aged 1 to 10 in Angola, DR Congo, Kenya, and Uganda were followed through every phase of hydroxyurea treatment.",
-     "Infections other than malaria went down as children moved to the full dose. At the full dose, there were about 5 infections for every 10 before treatment.",
-     "Serious infections also went down.",
-     "This is reassuring for families worried that hydroxyurea weakens the immune system. Keep giving it every day, and still call right away for any fever."
-    ]
-   },
-   "picture": {
-    "type": "count",
-    "caption": "Infections (not malaria), for every 10 before hydroxyurea",
-    "icon": "germ",
-    "rows": [
-     {
-      "label": "Before hydroxyurea",
-      "n": 10
-     },
-     {
-      "label": "On full dose",
-      "n": 5
-     }
-    ]
-   },
-   "ask": "Am I on the best dose of hydroxyurea for me?",
-   "source": {
-    "journal": "Lancet Haematol",
-    "pub": "2026 Nov",
-    "doi": "10.1016/S2352-3026(26)00246-2",
-    "pmid": "42843398",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/42843398/"
-   }
-  },
-  {
    "id": "zinc-zips2",
    "date": "2026-10-13",
    "tag": "Early result",
@@ -243,40 +453,49 @@
    }
   },
   {
-   "id": "steps-pain",
-   "date": "2026-07-01",
-   "tag": "Try it",
-   "topic": "Healthy living",
-   "title": "Walking a little more each day helped with pain",
+   "id": "casgevy-age-2",
+   "date": "2026-09-10",
+   "tag": "New treatment",
+   "topic": "Gene therapy",
+   "title": "Gene therapy is now allowed for kids as young as 2",
    "kid": {
-    "headline": "A bit more walking each day helped people feel better.",
+    "headline": "A new kind of treatment can now be used for younger kids.",
     "body": [
-     "People with sickle cell wore step counters for a few weeks.",
-     "Some were asked to walk a little more each day, about 1 extra step for every 4 they already took.",
-     "After 8 weeks, they had less pain and could walk farther.",
-     "Start small, drink lots of water, rest when you need to, and ask your care team what's right for you."
+     "Gene therapy fixes your own blood-making cells so they make a healthier kind of hemoglobin (the part of blood that carries oxygen).",
+     "Doctors tried it in kids 5 to 11 years old. All 8 kids who were watched for more than a year stopped having bad pain crises.",
+     "It is a big treatment. Kids stay in the hospital for weeks and get very strong medicine first. Every kid had at least one serious side effect.",
+     "It is not right for everyone. Your doctor can tell you if it might be right for you."
     ]
    },
    "family": {
-    "headline": "A small study found that slowly increasing daily steps lowered pain.",
+    "headline": "The FDA expanded Casgevy (exa-cel) to children 2 years and older with frequent pain crises.",
     "body": [
-     "38 people with sickle cell anemia wore a fitness tracker. Some were asked to raise their daily steps by 25% (and later 50%) for 8 weeks.",
-     "The walking groups had less pain, walked farther in a 6-minute test, and had less stiff blood vessels.",
-     "This was a small study. It shows that gentle, steady activity can be safe and helpful.",
-     "Build up slowly, stay hydrated, avoid getting too hot or too cold, and stop if pain starts. Check with your care team before starting."
+     "On July 1, 2026, the FDA approved Casgevy for children with sickle cell disease starting at age 2, if they have repeated pain crises. Before, it was only for people 12 and older.",
+     "In the children's study, 11 kids aged 5 to 11 got the treatment. All 8 who had been followed for at least 16 months had no severe pain crises.",
+     "Before the treatment, children get strong chemotherapy (busulfan) to make room for the edited cells. Every child had at least one serious side effect. One child in the thalassemia part of the study died from a liver problem caused by the chemotherapy.",
+     "Gene therapy means a long hospital stay, can affect the ability to have children later, and is done only at certain centers. Ask your hematologist whether it is worth talking about for your child."
     ]
    },
    "picture": {
-    "type": "steps",
-    "caption": "Add about 1 step for every 4 you already take"
+    "type": "icons",
+    "of": 8,
+    "caption": "Kids followed at least 16 months",
+    "rows": [
+     {
+      "label": "No severe pain crises",
+      "n": 8,
+      "tone": "good"
+     }
+    ]
    },
-   "ask": "How much activity is safe for me, and how should I build up?",
+   "ask": "Could gene therapy (Casgevy) be an option for me someday?",
    "source": {
-    "journal": "Haematologica",
-    "pub": "2026 Jul 1",
-    "doi": "10.3324/haematol.2025.300290",
-    "pmid": "41641647",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/41641647/"
+    "journal": "N Engl J Med",
+    "pub": "2026 Sep 10",
+    "doi": "10.1056/NEJMoa2603387",
+    "pmid": "42274009",
+    "extra": "FDA approval July 1, 2026",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42274009/"
    }
   },
   {
@@ -321,40 +540,6 @@
     "doi": "10.1182/blood.2025031872",
     "pmid": "42166355",
     "url": "https://pubmed.ncbi.nlm.nih.gov/42166355/"
-   }
-  },
-  {
-   "id": "inhaled-steroids",
-   "date": "2026-11-02",
-   "tag": "Safety",
-   "topic": "Lungs",
-   "adultOnly": true,
-   "title": "Don't use a steroid inhaler long-term without an asthma diagnosis",
-   "kid": {
-    "headline": "A study in adults looked at steroid inhalers for coughing and wheezing.",
-    "body": [
-     "Some adults with sickle cell cough and wheeze but don't have asthma.",
-     "Using a steroid inhaler every day for almost a year did not help them, and a blood test for sickle cell stress got worse.",
-     "If you cough or wheeze a lot, tell your care team so they can find out why."
-    ]
-   },
-   "family": {
-    "headline": "Long-term inhaled mometasone did not help adults with cough and wheeze but no asthma.",
-    "body": [
-     "77 adults with sickle cell disease who had cough and wheeze, but not asthma, used a steroid inhaler (mometasone) or a placebo inhaler every day for 48 weeks.",
-     "A blood marker of how severe sickle cell disease is went up (got worse) by about 42% in the steroid group compared with placebo. Other results also tended to favor placebo.",
-     "The researchers advise against long-term steroid inhalers for people with sickle cell disease unless they have a confirmed asthma diagnosis.",
-     "If you use an inhaler, don't stop on your own. Ask your care team whether you have asthma and whether you still need it."
-    ]
-   },
-   "picture": null,
-   "ask": "Do I really have asthma, and do I still need my inhaler?",
-   "source": {
-    "journal": "JAMA Netw Open",
-    "pub": "2026 Nov 2",
-    "doi": "10.1001/jamanetworkopen.2026.42232",
-    "pmid": "43007675",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/43007675/"
    }
   }
  ]
