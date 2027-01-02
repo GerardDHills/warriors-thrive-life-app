@@ -1,7 +1,7 @@
 {
- "updated": "2026-11-19",
+ "updated": "2027-01-01",
  "source": "ClinicalTrials.gov",
- "count": 192,
+ "count": 202,
  "trials": [
   {
    "nct": "NCT07015684",
@@ -31,7 +31,7 @@
    "sites": 1,
    "url": "https://clinicaltrials.gov/study/NCT07015684",
    "lastUpdate": "2026-06-10",
-   "plain": null
+   "plain": "Tests a new radiation-carrying medicine used to get the body ready for a bone marrow transplant, for people ages 12 to 50 with severe sickle cell."
   },
   {
    "nct": "NCT07373639",
@@ -107,7 +107,7 @@
    "sites": 11,
    "url": "https://clinicaltrials.gov/study/NCT07187973",
    "lastUpdate": "2026-11-13",
-   "plain": null
+   "plain": "An early study of DISC-3405, a new medicine, to check safety and the right dose in adults 18 and older."
   },
   {
    "nct": "NCT05431088",
@@ -180,6 +180,7 @@
    ],
    "usStates": [
     "Alabama",
+    "California",
     "Florida",
     "Massachusetts",
     "New York",
@@ -188,9 +189,9 @@
     "Rhode Island",
     "Texas"
    ],
-   "sites": 14,
+   "sites": 15,
    "url": "https://clinicaltrials.gov/study/NCT06546670",
-   "lastUpdate": "2026-10-27",
+   "lastUpdate": "2026-12-21",
    "plain": "An early study of ITU512, a pill that may raise fetal hemoglobin (the protective kind babies have)."
   },
   {
@@ -372,7 +373,7 @@
    "sites": 1,
    "url": "https://clinicaltrials.gov/study/NCT04055818",
    "lastUpdate": "2026-09-30",
-   "plain": null
+   "plain": "Compares pills that may raise fetal hemoglobin (decitabine with THU, nicotinamide, or both) in adults 18 and older with severe sickle cell."
   },
   {
    "nct": "NCT06481306",
@@ -407,6 +408,7 @@
     "Georgia",
     "Illinois",
     "Kansas",
+    "Louisiana",
     "Maryland",
     "Massachusetts",
     "Missouri",
@@ -414,12 +416,13 @@
     "Ohio",
     "Pennsylvania",
     "South Carolina",
+    "Tennessee",
     "Virginia"
    ],
-   "sites": 32,
+   "sites": 34,
    "url": "https://clinicaltrials.gov/study/NCT06481306",
-   "lastUpdate": "2026-08-18",
-   "plain": null
+   "lastUpdate": "2026-12-02",
+   "plain": "An early study of BMS-986470, a new pill that may raise fetal hemoglobin, in healthy adults and adults with sickle cell, 18 and older."
   },
   {
    "nct": "NCT06612268",
@@ -513,18 +516,22 @@
    ],
    "sponsor": "Agios Pharmaceuticals, Inc.",
    "countries": [
+    "Belgium",
+    "France",
+    "Ireland",
     "United States"
    ],
    "usStates": [
+    "Alabama",
     "Indiana",
     "Michigan",
     "Mississippi",
     "New York",
     "Texas"
    ],
-   "sites": 5,
+   "sites": 14,
    "url": "https://clinicaltrials.gov/study/NCT07656415",
-   "lastUpdate": "2026-10-28",
+   "lastUpdate": "2026-11-30",
    "plain": "Tests whether mitapivat, a pill that gives red blood cells more energy, lowers how often people need blood transfusions."
   },
   {
@@ -549,7 +556,8 @@
     "Colombia",
     "Kenya",
     "Uganda",
-    "United States"
+    "United States",
+    "Zambia"
    ],
    "usStates": [
     "Alabama",
@@ -566,9 +574,9 @@
     "Pennsylvania",
     "Texas"
    ],
-   "sites": 36,
+   "sites": 37,
    "url": "https://clinicaltrials.gov/study/NCT06439082",
-   "lastUpdate": "2026-11-10",
+   "lastUpdate": "2026-12-10",
    "plain": "Tests whether crizanlizumab, a monthly IV medicine, lowers pain crises in teens and adults."
   },
   {
@@ -682,7 +690,7 @@
    "sites": 1,
    "url": "https://clinicaltrials.gov/study/NCT06016634",
    "lastUpdate": "2026-07-16",
-   "plain": null
+   "plain": "Tests whether alendronate, a bone pill, helps adults ages 18 to 80 whose hip or other joint bones are damaged by poor blood flow."
   },
   {
    "nct": "NCT06872333",
@@ -712,7 +720,7 @@
    "sites": 1,
    "url": "https://clinicaltrials.gov/study/NCT06872333",
    "lastUpdate": "2026-06-04",
-   "plain": null
+   "plain": "Tests bone marrow transplants from a donor for people up to age 55 with severe sickle cell or other blood disorders that need many transfusions."
   },
   {
    "nct": "NCT02447874",
@@ -793,7 +801,7 @@
    ],
    "sites": 1,
    "url": "https://clinicaltrials.gov/study/NCT00542230",
-   "lastUpdate": "2026-10-26",
+   "lastUpdate": "2026-12-28",
    "plain": null
   },
   {
@@ -849,36 +857,8 @@
    ],
    "sites": 1,
    "url": "https://clinicaltrials.gov/study/NCT06930703",
-   "lastUpdate": "2025-06-25",
-   "plain": null
-  },
-  {
-   "nct": "NCT05519111",
-   "title": "Cannabinoids for the Reduction of Inflammation and Sickle Cell Related Pain",
-   "status": "RECRUITING",
-   "kind": "medicine",
-   "kindLabel": "Testing a medicine",
-   "phase": "Phase 2",
-   "minAge": 18.0,
-   "maxAge": null,
-   "minAgeText": "18 Years",
-   "maxAgeText": null,
-   "healthy": false,
-   "testing": [
-    "Dronabinol",
-    "Placebo"
-   ],
-   "sponsor": "Icahn School of Medicine at Mount Sinai",
-   "countries": [
-    "United States"
-   ],
-   "usStates": [
-    "New York"
-   ],
-   "sites": 1,
-   "url": "https://clinicaltrials.gov/study/NCT05519111",
-   "lastUpdate": "2025-10-02",
-   "plain": null
+   "lastUpdate": "2026-12-04",
+   "plain": "Tests three doses of cannabidiol (CBD) against a placebo for 4 weeks to see if it helps pain, in adults 18 and older."
   },
   {
    "nct": "NCT04157179",
@@ -905,7 +885,7 @@
    "sites": 1,
    "url": "https://clinicaltrials.gov/study/NCT04157179",
    "lastUpdate": "2025-09-11",
-   "plain": null
+   "plain": "Uses MRI scans to learn how blood flow and oxygen in the brain change as kids grow, for people ages 3 to 50. Participants briefly breathe a little extra carbon dioxide during the scan."
   },
   {
    "nct": "NCT07776444",
@@ -932,7 +912,7 @@
    "sites": 1,
    "url": "https://clinicaltrials.gov/study/NCT07776444",
    "lastUpdate": "2026-08-20",
-   "plain": null
+   "plain": "Tests a new light-based brain scan to find parts of the brain that are short on oxygen, for people ages 6 to 70. No new treatment."
   },
   {
    "nct": "NCT06665997",
@@ -960,7 +940,7 @@
    "sites": 2,
    "url": "https://clinicaltrials.gov/study/NCT06665997",
    "lastUpdate": "2026-11-05",
-   "plain": null
+   "plain": "Tests whether the birth control shot Depo-Provera lowers sickle cell pain in women ages 18 to 50."
   },
   {
    "nct": "NCT03937817",
@@ -984,7 +964,7 @@
    ],
    "sites": 1,
    "url": "https://clinicaltrials.gov/study/NCT03937817",
-   "lastUpdate": "2026-10-02",
+   "lastUpdate": "2026-12-28",
    "plain": null
   },
   {
@@ -1083,7 +1063,7 @@
    "sites": 4,
    "url": "https://clinicaltrials.gov/study/NCT06919224",
    "lastUpdate": "2026-03-23",
-   "plain": null
+   "plain": "Tests whether a phone app with easy-to-read sickle cell guides helps adults 18 and older need fewer hospital and emergency room visits."
   },
   {
    "nct": "NCT06313398",
@@ -1162,8 +1142,8 @@
    ],
    "sites": 1,
    "url": "https://clinicaltrials.gov/study/NCT05377372",
-   "lastUpdate": "2026-07-15",
-   "plain": null
+   "lastUpdate": "2026-12-11",
+   "plain": "Tests a breastfeeding support group and learns how early life experiences affect the health of babies and young children with sickle cell. For parents ages 18 to 50."
   },
   {
    "nct": "NCT07023666",
@@ -1193,7 +1173,7 @@
    "sites": 2,
    "url": "https://clinicaltrials.gov/study/NCT07023666",
    "lastUpdate": "2026-09-09",
-   "plain": null
+   "plain": "Tests whether checking the heart early and treating extra iron helps prevent heart problems in adults 18 and older."
   },
   {
    "nct": "NCT03353584",
@@ -1219,7 +1199,7 @@
    ],
    "sites": 2,
    "url": "https://clinicaltrials.gov/study/NCT03353584",
-   "lastUpdate": "2026-05-18",
+   "lastUpdate": "2026-12-07",
    "plain": "Tests virtual reality for pain during a pain crisis, ages 6 to 25."
   },
   {
@@ -1246,7 +1226,7 @@
    ],
    "sites": 1,
    "url": "https://clinicaltrials.gov/study/NCT07177300",
-   "lastUpdate": "2025-09-16",
+   "lastUpdate": "2026-12-21",
    "plain": "Tests a new way to pick each child's hydroxyurea dose, using a blood test that shows how their body handles the medicine, starting in babies."
   },
   {
@@ -1278,6 +1258,33 @@
    "plain": "Tests tools, including virtual reality, that help teens and young adults make treatment choices with their doctors."
   },
   {
+   "nct": "NCT07992959",
+   "title": "Epidemiology and Natural History Research in Children's Health for Sickle Cell Disease",
+   "status": "RECRUITING",
+   "kind": "watch",
+   "kindLabel": "Watching and learning (no new treatment)",
+   "phase": null,
+   "minAge": null,
+   "maxAge": null,
+   "minAgeText": null,
+   "maxAgeText": null,
+   "healthy": false,
+   "testing": [
+    "Questionnaires and specimen collection"
+   ],
+   "sponsor": "University of Texas Southwestern Medical Center",
+   "countries": [
+    "United States"
+   ],
+   "usStates": [
+    "Texas"
+   ],
+   "sites": 1,
+   "url": "https://clinicaltrials.gov/study/NCT07992959",
+   "lastUpdate": "2026-12-14",
+   "plain": "Looks at medical records to learn how sickle cell changes over time in children. No extra visits and no new treatment."
+  },
+  {
    "nct": "NCT07566494",
    "title": "Escalating Doses of VAS-101 in Subjects With Stable Sickle Cell Disease",
    "status": "RECRUITING",
@@ -1302,7 +1309,7 @@
    "sites": 1,
    "url": "https://clinicaltrials.gov/study/NCT07566494",
    "lastUpdate": "2026-10-21",
-   "plain": null
+   "plain": "Tests a skin gel made with curcumin (from the spice turmeric) to see if it is safe and helps red blood cells, in adults."
   },
   {
    "nct": "NCT05477563",
@@ -1412,7 +1419,7 @@
    ],
    "sites": 1,
    "url": "https://clinicaltrials.gov/study/NCT07392216",
-   "lastUpdate": "2026-06-04",
+   "lastUpdate": "2026-12-04",
    "plain": "Checks whether girls with sickle cell have the same egg supply as other girls as they go through puberty."
   },
   {
@@ -1473,7 +1480,7 @@
    "sites": 1,
    "url": "https://clinicaltrials.gov/study/NCT06506461",
    "lastUpdate": "2026-10-15",
-   "plain": null
+   "plain": "Tests the safety of gene editing (CRISPR), which changes a person's own blood-making cells so they make more fetal hemoglobin, for people ages 18 to 24 with severe sickle cell."
   },
   {
    "nct": "NCT05810181",
@@ -1527,7 +1534,7 @@
    ],
    "sites": 1,
    "url": "https://clinicaltrials.gov/study/NCT03685721",
-   "lastUpdate": "2026-11-10",
+   "lastUpdate": "2026-11-25",
    "plain": null
   },
   {
@@ -1568,9 +1575,9 @@
    "kindLabel": "Gene therapy",
    "phase": "Phase 1",
    "minAge": 13.0,
-   "maxAge": 40.0,
+   "maxAge": 35.0,
    "minAgeText": "13 Years",
-   "maxAgeText": "40 Years",
+   "maxAgeText": "35 Years",
    "healthy": false,
    "testing": [
     "autologous bone marrow derived CD34+ HSPCs electroporated with BCL11A enhancer targeting Cas9 ribonucleoprotein",
@@ -1585,7 +1592,7 @@
    ],
    "sites": 1,
    "url": "https://clinicaltrials.gov/study/NCT06647979",
-   "lastUpdate": "2026-02-03",
+   "lastUpdate": "2026-12-22",
    "plain": "Tests editing your own stem cells so they make fetal hemoglobin, ages 13 to 40."
   },
   {
@@ -1642,7 +1649,7 @@
    "sites": 1,
    "url": "https://clinicaltrials.gov/study/NCT04093986",
    "lastUpdate": "2026-06-18",
-   "plain": null
+   "plain": "Learns how taking hydroxyurea while pregnant or breastfeeding affects women with sickle cell and their babies, using surveys and medical records."
   },
   {
    "nct": "NCT06725550",
@@ -1699,7 +1706,7 @@
    ],
    "sites": 4,
    "url": "https://clinicaltrials.gov/study/NCT06691867",
-   "lastUpdate": "2025-11-14",
+   "lastUpdate": "2026-11-20",
    "plain": "Tests I-STRONG, a group program for teens with ongoing pain that teaches mind and body skills."
   },
   {
@@ -1872,7 +1879,7 @@
    ],
    "sites": 3,
    "url": "https://clinicaltrials.gov/study/NCT00081523",
-   "lastUpdate": "2026-11-12",
+   "lastUpdate": "2026-12-28",
    "plain": "A long-term NIH study that follows people with sickle cell to learn more. No new treatment."
   },
   {
@@ -1901,6 +1908,33 @@
    "plain": null
   },
   {
+   "nct": "NCT07530965",
+   "title": "Omega-3-Fatty Acids in Children With Sickle Cell Disease",
+   "status": "RECRUITING",
+   "kind": "other",
+   "kindLabel": "Other study",
+   "phase": null,
+   "minAge": 5.0,
+   "maxAge": 18.0,
+   "minAgeText": "5 Years",
+   "maxAgeText": "18 Years",
+   "healthy": false,
+   "testing": [
+    "Flaxseed"
+   ],
+   "sponsor": "University of Alabama at Birmingham",
+   "countries": [
+    "United States"
+   ],
+   "usStates": [
+    "Alabama"
+   ],
+   "sites": 1,
+   "url": "https://clinicaltrials.gov/study/NCT07530965",
+   "lastUpdate": "2026-12-09",
+   "plain": "Tests whether flaxseed, a food rich in healthy omega-3 fats, changes gut germs and lowers pain in kids ages 5 to 18."
+  },
+  {
    "nct": "NCT07599176",
    "title": "Partial Stem Cell Transplant for Sickle Cell Disease From Matched Donors",
    "status": "RECRUITING",
@@ -1927,7 +1961,7 @@
    ],
    "sites": 1,
    "url": "https://clinicaltrials.gov/study/NCT07599176",
-   "lastUpdate": "2026-10-13",
+   "lastUpdate": "2026-12-02",
    "plain": "Tests a partial stem cell transplant from a matched donor, ages 4 to 65."
   },
   {
@@ -2018,8 +2052,8 @@
    ],
    "sites": 1,
    "url": "https://clinicaltrials.gov/study/NCT06139510",
-   "lastUpdate": "2026-05-05",
-   "plain": null
+   "lastUpdate": "2026-12-28",
+   "plain": "Uses simple touch and temperature tests to learn who is more likely to get long-lasting pain, for people ages 15 to 40."
   },
   {
    "nct": "NCT06555939",
@@ -2075,6 +2109,34 @@
    "url": "https://clinicaltrials.gov/study/NCT04156893",
    "lastUpdate": "2026-04-27",
    "plain": "Tests whether matching donated blood more closely to your genes means fewer transfusion problems."
+  },
+  {
+   "nct": "NCT07986485",
+   "title": "Raising Awareness and Improving Student Education About Sickle Cell Disease",
+   "status": "RECRUITING",
+   "kind": "program",
+   "kindLabel": "App, class or program",
+   "phase": null,
+   "minAge": 18.0,
+   "maxAge": 64.0,
+   "minAgeText": "18 Years",
+   "maxAgeText": "64 Years",
+   "healthy": true,
+   "testing": [
+    "Narrative Medicine Video",
+    "SCD Informational Video"
+   ],
+   "sponsor": "Rutgers, The State University of New Jersey",
+   "countries": [
+    "United States"
+   ],
+   "usStates": [
+    "New Jersey"
+   ],
+   "sites": 1,
+   "url": "https://clinicaltrials.gov/study/NCT07986485",
+   "lastUpdate": "2026-12-10",
+   "plain": null
   },
   {
    "nct": "NCT06385886",
@@ -2138,7 +2200,7 @@
    "sites": 1,
    "url": "https://clinicaltrials.gov/study/NCT05583721",
    "lastUpdate": "2026-11-18",
-   "plain": null
+   "plain": "Uses a special heart scan (PET) to see whether less blood flow to the heart causes heart damage, in young adults ages 18 to 21."
   },
   {
    "nct": "NCT04008368",
@@ -2164,8 +2226,8 @@
    ],
    "sites": 1,
    "url": "https://clinicaltrials.gov/study/NCT04008368",
-   "lastUpdate": "2026-10-26",
-   "plain": null
+   "lastUpdate": "2026-12-28",
+   "plain": "Gives a second stem cell transplant to people whose sickle cell came back after a first transplant. Open to patients 4 and older and family donors 2 and older."
   },
   {
    "nct": "NCT04657822",
@@ -2207,7 +2269,7 @@
    "sites": 31,
    "url": "https://clinicaltrials.gov/study/NCT04657822",
    "lastUpdate": "2026-06-08",
-   "plain": null
+   "plain": "Lets people who are already doing well on crizanlizumab in an earlier study keep getting the medicine. Ages 6 months and up."
   },
   {
    "nct": "NCT07252050",
@@ -2236,7 +2298,7 @@
    ],
    "sites": 4,
    "url": "https://clinicaltrials.gov/study/NCT07252050",
-   "lastUpdate": "2026-06-04",
+   "lastUpdate": "2026-12-15",
    "plain": "Tests adding ruxolitinib to a half-matched transplant so the new marrow takes hold better, ages 12 to 45."
   },
   {
@@ -2266,7 +2328,7 @@
    "sites": 3,
    "url": "https://clinicaltrials.gov/study/NCT06442761",
    "lastUpdate": "2026-09-08",
-   "plain": null
+   "plain": "Tests whether motixafortide, a medicine, safely helps collect more stem cells from the blood for future gene therapy or transplant, in adults 18 and older."
   },
   {
    "nct": "NCT06035939",
@@ -2276,9 +2338,9 @@
    "kindLabel": "App, class or program",
    "phase": null,
    "minAge": 14.0,
-   "maxAge": 21.0,
+   "maxAge": 25.0,
    "minAgeText": "14 Years",
-   "maxAgeText": "21 Years",
+   "maxAgeText": "25 Years",
    "healthy": true,
    "testing": [
     "Voice Crisis Alert V2",
@@ -2293,7 +2355,7 @@
    ],
    "sites": 1,
    "url": "https://clinicaltrials.gov/study/NCT06035939",
-   "lastUpdate": "2025-12-08",
+   "lastUpdate": "2026-12-11",
    "plain": "Tests a phone app that helps teens and young adults learn to manage their symptoms."
   },
   {
@@ -2339,7 +2401,7 @@
    "sites": 38,
    "url": "https://clinicaltrials.gov/study/NCT07224360",
    "lastUpdate": "2026-11-03",
-   "plain": null
+   "plain": "Tests the safety of anumigilimab, a shot under the skin, against a placebo for over a year in adults 18 and older."
   },
   {
    "nct": "NCT06699849",
@@ -2364,6 +2426,7 @@
     "United States"
    ],
    "usStates": [
+    "Arkansas",
     "California",
     "District of Columbia",
     "Florida",
@@ -2371,6 +2434,7 @@
     "Illinois",
     "Kentucky",
     "Maryland",
+    "Massachusetts",
     "Michigan",
     "Missouri",
     "New York",
@@ -2379,10 +2443,10 @@
     "Pennsylvania",
     "Virginia"
    ],
-   "sites": 30,
+   "sites": 32,
    "url": "https://clinicaltrials.gov/study/NCT06699849",
-   "lastUpdate": "2026-10-08",
-   "plain": null
+   "lastUpdate": "2026-12-28",
+   "plain": "Tests CSL889, an IV medicine given in the hospital during a pain crisis, to see if crises end faster, for people 12 and older."
   },
   {
    "nct": "NCT06367192",
@@ -2410,7 +2474,7 @@
    "sites": 1,
    "url": "https://clinicaltrials.gov/study/NCT06367192",
    "lastUpdate": "2026-04-24",
-   "plain": null
+   "plain": "Tests a program that helps young children with sickle cell, ages 3 and a half to 6 and a half, and their caregivers get ready for school."
   },
   {
    "nct": "NCT02098863",
@@ -2437,7 +2501,7 @@
    ],
    "sites": 6,
    "url": "https://clinicaltrials.gov/study/NCT02098863",
-   "lastUpdate": "2026-06-04",
+   "lastUpdate": "2026-12-04",
    "plain": null
   },
   {
@@ -2519,7 +2583,7 @@
    ],
    "sites": 1,
    "url": "https://clinicaltrials.gov/study/NCT04416178",
-   "lastUpdate": "2026-11-18",
+   "lastUpdate": "2026-12-15",
    "plain": null
   },
   {
@@ -2656,7 +2720,7 @@
    "sites": 1,
    "url": "https://clinicaltrials.gov/study/NCT03121001",
    "lastUpdate": "2026-07-08",
-   "plain": null
+   "plain": "Tests a bone marrow transplant from a half-matched family member, with low-dose radiation first, for people ages 16 to 60 with severe sickle cell."
   },
   {
    "nct": "NCT01245179",
@@ -2757,7 +2821,7 @@
    "sites": 26,
    "url": "https://clinicaltrials.gov/study/NCT05799118",
    "lastUpdate": "2024-03-20",
-   "plain": null
+   "plain": "Studies genes to learn why sickle cell is milder for some people and harder for others. Open to ages 2 and up. No new treatment."
   },
   {
    "nct": "NCT05904093",
@@ -2783,7 +2847,7 @@
    ],
    "sites": 1,
    "url": "https://clinicaltrials.gov/study/NCT05904093",
-   "lastUpdate": "2026-11-05",
+   "lastUpdate": "2026-12-17",
    "plain": null
   },
   {
@@ -2808,8 +2872,8 @@
    ],
    "sites": 1,
    "url": "https://clinicaltrials.gov/study/NCT06944067",
-   "lastUpdate": "2026-09-11",
-   "plain": null
+   "lastUpdate": "2026-12-28",
+   "plain": "Looks at genes to learn why some people's bodies fight back against blood transfusions. Open to ages 2 and up. No new treatment."
   },
   {
    "nct": "NCT07369024",
@@ -2939,18 +3003,20 @@
     "Indiana",
     "Louisiana",
     "Maryland",
+    "Massachusetts",
     "Michigan",
     "Mississippi",
     "New York",
+    "Ohio",
     "Oregon",
     "South Carolina",
     "Tennessee",
     "Texas",
     "Virginia"
    ],
-   "sites": 64,
+   "sites": 67,
    "url": "https://clinicaltrials.gov/study/NCT06975865",
-   "lastUpdate": "2026-11-18",
+   "lastUpdate": "2026-12-15",
    "plain": "Tests rilzabrutinib, a pill that calms inflammation, to see if it lowers pain crises in people 10 to 65."
   },
   {
@@ -3113,7 +3179,7 @@
    ],
    "sites": 1,
    "url": "https://clinicaltrials.gov/study/NCT06184126",
-   "lastUpdate": "2025-12-24",
+   "lastUpdate": "2026-12-22",
    "plain": null
   },
   {
@@ -3142,7 +3208,7 @@
    ],
    "sites": 1,
    "url": "https://clinicaltrials.gov/study/NCT07674277",
-   "lastUpdate": "2026-10-16",
+   "lastUpdate": "2026-12-17",
    "plain": null
   },
   {
@@ -3169,7 +3235,7 @@
    ],
    "sites": 1,
    "url": "https://clinicaltrials.gov/study/NCT07222475",
-   "lastUpdate": "2026-02-23",
+   "lastUpdate": "2026-12-17",
    "plain": "Tests whether writing songs helps teens 11 to 18 feel less anxious."
   },
   {
@@ -3199,10 +3265,10 @@
     "Pennsylvania",
     "Texas"
    ],
-   "sites": 6,
+   "sites": 7,
    "url": "https://clinicaltrials.gov/study/NCT06260891",
-   "lastUpdate": "2026-03-13",
-   "plain": null
+   "lastUpdate": "2026-12-08",
+   "plain": "Compares two daily doses of zinc, a mineral, to see which one helps build stronger bones, for people ages 15 to 40."
   },
   {
    "nct": "NCT05953584",
@@ -3260,7 +3326,7 @@
    "usStates": [],
    "sites": 18,
    "url": "https://clinicaltrials.gov/study/NCT06198712",
-   "lastUpdate": "2026-09-18",
+   "lastUpdate": "2026-12-21",
    "plain": "Checks how children's bodies handle etavopivat and whether it is safe for kids as young as 6 months."
   },
   {
@@ -3663,7 +3729,7 @@
    "usStates": [],
    "sites": 1,
    "url": "https://clinicaltrials.gov/study/NCT06399107",
-   "lastUpdate": "2024-11-05",
+   "lastUpdate": "2026-12-02",
    "plain": "Tests a gene therapy that uses a lab-made virus to carry a helpful gene into your own stem cells, ages 2 to 90."
   },
   {
@@ -3790,6 +3856,34 @@
    "sites": 1,
    "url": "https://clinicaltrials.gov/study/NCT07488091",
    "lastUpdate": "2026-03-23",
+   "plain": null
+  },
+  {
+   "nct": "NCT08009768",
+   "title": "NMA-based BMT for Sickle Cell Disease",
+   "status": "RECRUITING",
+   "kind": "transplant",
+   "kindLabel": "Transplant",
+   "phase": "EARLY Phase 1",
+   "minAge": 18.0,
+   "maxAge": null,
+   "minAgeText": "18 Years",
+   "maxAgeText": null,
+   "healthy": false,
+   "testing": [
+    "Alemtuzumab (Campath)",
+    "Low-Dose Total Body Irradiation (TBI)",
+    "Allogeneic Peripheral Blood Stem Cell Infusion",
+    "Cyclosporine (CsA)"
+   ],
+   "sponsor": "Hospital Sirio-Libanes",
+   "countries": [
+    "Brazil"
+   ],
+   "usStates": [],
+   "sites": 1,
+   "url": "https://clinicaltrials.gov/study/NCT08009768",
+   "lastUpdate": "2026-12-28",
    "plain": null
   },
   {
@@ -4023,31 +4117,6 @@
    "plain": null
   },
   {
-   "nct": "NCT05285917",
-   "title": "Promoting Utilization and Safety of Hydroxyurea Using Precision in Africa",
-   "status": "RECRUITING",
-   "kind": "medicine",
-   "kindLabel": "Testing a medicine",
-   "phase": "Phase 3",
-   "minAge": 0.5,
-   "maxAge": 12.0,
-   "minAgeText": "6 Months",
-   "maxAgeText": "12 Years",
-   "healthy": false,
-   "testing": [
-    "Hydroxyurea"
-   ],
-   "sponsor": "Brown University",
-   "countries": [
-    "Angola"
-   ],
-   "usStates": [],
-   "sites": 1,
-   "url": "https://clinicaltrials.gov/study/NCT05285917",
-   "lastUpdate": "2026-08-20",
-   "plain": null
-  },
-  {
    "nct": "NCT06757829",
    "title": "Pulmonary Functions in Sickle Cell Disease: Response to Acu-TENS",
    "status": "RECRUITING",
@@ -4121,7 +4190,7 @@
    "usStates": [],
    "sites": 3,
    "url": "https://clinicaltrials.gov/study/NCT07116772",
-   "lastUpdate": "2026-02-04",
+   "lastUpdate": "2026-12-21",
    "plain": "Follows people over time to see how hydroxyurea affects growth, puberty and having children someday."
   },
   {
@@ -4144,7 +4213,32 @@
    "usStates": [],
    "sites": 1,
    "url": "https://clinicaltrials.gov/study/NCT03327428",
-   "lastUpdate": "2025-01-24",
+   "lastUpdate": "2026-11-25",
+   "plain": null
+  },
+  {
+   "nct": "NCT07752043",
+   "title": "Standard of Care Comparative Arm of Phase 1/2 Gene Therapy Trial DREPAMIR\" in Severe Sickle Cell Disease Patients",
+   "status": "RECRUITING",
+   "kind": "gene",
+   "kindLabel": "Gene therapy",
+   "phase": null,
+   "minAge": 12.0,
+   "maxAge": 35.0,
+   "minAgeText": "12 Years",
+   "maxAgeText": "35 Years",
+   "healthy": false,
+   "testing": [
+    "standard of care"
+   ],
+   "sponsor": "Assistance Publique - Hôpitaux de Paris",
+   "countries": [
+    "France"
+   ],
+   "usStates": [],
+   "sites": 1,
+   "url": "https://clinicaltrials.gov/study/NCT07752043",
+   "lastUpdate": "2026-11-24",
    "plain": null
   },
   {
@@ -4195,6 +4289,33 @@
    "sites": 1,
    "url": "https://clinicaltrials.gov/study/NCT06581900",
    "lastUpdate": "2025-12-10",
+   "plain": null
+  },
+  {
+   "nct": "NCT03903289",
+   "title": "The Implementation of the Automated Erythrocytapheresis in Egyptian Sickle Cell Disease Center",
+   "status": "RECRUITING",
+   "kind": "other",
+   "kindLabel": "Other study",
+   "phase": null,
+   "minAge": 2.0,
+   "maxAge": 30.0,
+   "minAgeText": "2 Years",
+   "maxAgeText": "30 Years",
+   "healthy": false,
+   "testing": [
+    "Automated red cell exchange",
+    "Manual red cell exchange",
+    "Simple red cell transfusion"
+   ],
+   "sponsor": "Ain Shams University",
+   "countries": [
+    "Egypt"
+   ],
+   "usStates": [],
+   "sites": 1,
+   "url": "https://clinicaltrials.gov/study/NCT03903289",
+   "lastUpdate": "2026-11-23",
    "plain": null
   },
   {
@@ -4275,6 +4396,53 @@
    "plain": null
   },
   {
+   "nct": "NCT07997990",
+   "title": "A Research Study to Evaluate How Well Etavopivat Works in Children With Sickle Cell Disease",
+   "status": "NOT_YET_RECRUITING",
+   "kind": "medicine",
+   "kindLabel": "Testing a medicine",
+   "phase": "Phase 3",
+   "minAge": 2.0,
+   "maxAge": 11.0,
+   "minAgeText": "2 Years",
+   "maxAgeText": "11 Years",
+   "healthy": false,
+   "testing": [
+    "Etavopivat",
+    "Placebo"
+   ],
+   "sponsor": "Novo Nordisk A/S",
+   "countries": [
+    "India",
+    "Italy",
+    "Kenya",
+    "Nigeria",
+    "Spain",
+    "United Kingdom",
+    "United States"
+   ],
+   "usStates": [
+    "Alabama",
+    "California",
+    "Connecticut",
+    "Delaware",
+    "Florida",
+    "Georgia",
+    "Illinois",
+    "Kentucky",
+    "Michigan",
+    "Minnesota",
+    "Missouri",
+    "New York",
+    "Pennsylvania",
+    "Washington"
+   ],
+   "sites": 37,
+   "url": "https://clinicaltrials.gov/study/NCT07997990",
+   "lastUpdate": "2026-12-16",
+   "plain": "Tests whether etavopivat, a once-a-day pill, means fewer pain crises for children ages 2 to 11. Some kids get a pill with no medicine (placebo) to compare."
+  },
+  {
    "nct": "NCT06989567",
    "title": "A Study of Intravenous L-Citrulline in Patients Aged 6-21 Years Old With Sickle Cell Disease Presenting to Emergency Departments in Acute Vaso-Occlusive Crisis",
    "status": "NOT_YET_RECRUITING",
@@ -4306,6 +4474,39 @@
    "url": "https://clinicaltrials.gov/study/NCT06989567",
    "lastUpdate": "2025-05-29",
    "plain": "Tests IV citrulline in the emergency room for pain crises, ages 6 to 21."
+  },
+  {
+   "nct": "NCT08004230",
+   "title": "An mHealth Patient-Facing Guideline Intervention to Reduce Acute Healthcare Utilization in Adolescents With Sickle Cell Disease (mGuide-Adol)",
+   "status": "NOT_YET_RECRUITING",
+   "kind": "program",
+   "kindLabel": "App, class or program",
+   "phase": null,
+   "minAge": 12.0,
+   "maxAge": 18.0,
+   "minAgeText": "12 Years",
+   "maxAgeText": "18 Years",
+   "healthy": false,
+   "testing": [
+    "Patient-facing guidelines mHealth app + booklets"
+   ],
+   "sponsor": "Ohio State University",
+   "countries": [
+    "United States"
+   ],
+   "usStates": [
+    "Alabama",
+    "California",
+    "Illinois",
+    "Missouri",
+    "Ohio",
+    "Tennessee",
+    "Wisconsin"
+   ],
+   "sites": 8,
+   "url": "https://clinicaltrials.gov/study/NCT08004230",
+   "lastUpdate": "2026-12-21",
+   "plain": "Tests whether a phone app with easy-to-read sickle cell guides helps teens ages 12 to 18 need fewer hospital and emergency room visits."
   },
   {
    "nct": "NCT07922460",
@@ -4362,6 +4563,35 @@
    "url": "https://clinicaltrials.gov/study/NCT07799571",
    "lastUpdate": "2026-11-04",
    "plain": "Tests whether buprenorphine, a pain medicine film that melts in the cheek, is safe for kids and teens 12 to 22 during pain."
+  },
+  {
+   "nct": "NCT07997665",
+   "title": "Chronic Pain in SCD",
+   "status": "NOT_YET_RECRUITING",
+   "kind": "medicine",
+   "kindLabel": "Testing a medicine",
+   "phase": "Phase 2",
+   "minAge": 18.0,
+   "maxAge": null,
+   "minAgeText": "18 Years",
+   "maxAgeText": null,
+   "healthy": false,
+   "testing": [
+    "Dronabinol",
+    "Over-Encapsulated Placebo Capsule Containing Cellulose"
+   ],
+   "sponsor": "Icahn School of Medicine at Mount Sinai",
+   "countries": [
+    "United States"
+   ],
+   "usStates": [
+    "Georgia",
+    "New York"
+   ],
+   "sites": 2,
+   "url": "https://clinicaltrials.gov/study/NCT07997665",
+   "lastUpdate": "2026-12-16",
+   "plain": null
   },
   {
    "nct": "NCT07911618",
@@ -4444,6 +4674,33 @@
    "sites": 1,
    "url": "https://clinicaltrials.gov/study/NCT07540767",
    "lastUpdate": "2026-04-29",
+   "plain": null
+  },
+  {
+   "nct": "NCT02380079",
+   "title": "Dose-Escalation Study of SCD-101 in Sickle Cell Disease",
+   "status": "NOT_YET_RECRUITING",
+   "kind": "medicine",
+   "kindLabel": "Testing a medicine",
+   "phase": "Phase 1",
+   "minAge": 18.0,
+   "maxAge": 55.0,
+   "minAgeText": "18 Years",
+   "maxAgeText": "55 Years",
+   "healthy": false,
+   "testing": [
+    "SCD-101"
+   ],
+   "sponsor": "Invenux, LLC",
+   "countries": [
+    "United States"
+   ],
+   "usStates": [
+    "New York"
+   ],
+   "sites": 1,
+   "url": "https://clinicaltrials.gov/study/NCT02380079",
+   "lastUpdate": "2026-12-22",
    "plain": null
   },
   {
@@ -4674,6 +4931,29 @@
    "plain": null
   },
   {
+   "nct": "NCT07974460",
+   "title": "A Clinical Trial of Bomedemstat (MK-3543) in Sickle Cell Disease (MK-3543-028)",
+   "status": "NOT_YET_RECRUITING",
+   "kind": "medicine",
+   "kindLabel": "Testing a medicine",
+   "phase": "Phase 1, Phase 2",
+   "minAge": 18.0,
+   "maxAge": 65.0,
+   "minAgeText": "18 Years",
+   "maxAgeText": "65 Years",
+   "healthy": false,
+   "testing": [
+    "Bomedemstat"
+   ],
+   "sponsor": "Merck Sharp & Dohme LLC",
+   "countries": [],
+   "usStates": [],
+   "sites": 0,
+   "url": "https://clinicaltrials.gov/study/NCT07974460",
+   "lastUpdate": "2026-12-04",
+   "plain": null
+  },
+  {
    "nct": "NCT07826988",
    "title": "Adaptive Platform Trial for Pain Management in Sickle Cell Vaso-Occlusive Crisis",
    "status": "NOT_YET_RECRUITING",
@@ -4893,6 +5173,29 @@
    "plain": null
   },
   {
+   "nct": "NCT08007532",
+   "title": "Contraceptive Practices for Female Adolescents and Young Adults With Sickle Cell Disease",
+   "status": "NOT_YET_RECRUITING",
+   "kind": "program",
+   "kindLabel": "App, class or program",
+   "phase": null,
+   "minAge": 13.0,
+   "maxAge": 21.0,
+   "minAgeText": "13 Years",
+   "maxAgeText": "21 Years",
+   "healthy": false,
+   "testing": [
+    "Joint Hematology/Adolescent Medicine Clinic"
+   ],
+   "sponsor": "Nemours Children's Clinic",
+   "countries": [],
+   "usStates": [],
+   "sites": 0,
+   "url": "https://clinicaltrials.gov/study/NCT08007532",
+   "lastUpdate": "2026-12-22",
+   "plain": null
+  },
+  {
    "nct": "NCT05469828",
    "title": "Crizanlizumab Improves Tissue Oxygen Supply Demand Matching in Patients With Sickle Cell Anemia",
    "status": "NOT_YET_RECRUITING",
@@ -5018,7 +5321,7 @@
   },
   {
    "nct": "NCT07940569",
-   "title": "Glutamine Early Start in Children With SCD Younger Than Five",
+   "title": "Glutamine Early Start in Children With Sickle Cell Disease Younger Than Five",
    "status": "NOT_YET_RECRUITING",
    "kind": "medicine",
    "kindLabel": "Testing a medicine",
@@ -5039,7 +5342,7 @@
    "usStates": [],
    "sites": 1,
    "url": "https://clinicaltrials.gov/study/NCT07940569",
-   "lastUpdate": "2026-11-17",
+   "lastUpdate": "2026-12-01",
    "plain": "Tests whether L-glutamine powder started early prevents pain crises in children 1 to 4 years old."
   },
   {
@@ -5182,29 +5485,6 @@
    "plain": null
   },
   {
-   "nct": "NCT07530965",
-   "title": "Omega-3-Fatty Acids in Children With Sickle Cell Disease",
-   "status": "NOT_YET_RECRUITING",
-   "kind": "other",
-   "kindLabel": "Other study",
-   "phase": null,
-   "minAge": 5.0,
-   "maxAge": 18.0,
-   "minAgeText": "5 Years",
-   "maxAgeText": "18 Years",
-   "healthy": false,
-   "testing": [
-    "Flaxseed"
-   ],
-   "sponsor": "University of Alabama at Birmingham",
-   "countries": [],
-   "usStates": [],
-   "sites": 0,
-   "url": "https://clinicaltrials.gov/study/NCT07530965",
-   "lastUpdate": "2026-08-21",
-   "plain": null
-  },
-  {
    "nct": "NCT07200869",
    "title": "Outcomes of Vaso-occlusive Crisis in Pediatric Sickle Cell Disease",
    "status": "NOT_YET_RECRUITING",
@@ -5250,6 +5530,30 @@
    "sites": 0,
    "url": "https://clinicaltrials.gov/study/NCT06755385",
    "lastUpdate": "2025-01-01",
+   "plain": null
+  },
+  {
+   "nct": "NCT08006934",
+   "title": "Pilot-testing an Integrated Sickle-cell Screening and Violence Prevention Program in Antenatal Care Settings in India",
+   "status": "NOT_YET_RECRUITING",
+   "kind": "program",
+   "kindLabel": "App, class or program",
+   "phase": null,
+   "minAge": 18.0,
+   "maxAge": null,
+   "minAgeText": "18 Years",
+   "maxAgeText": null,
+   "healthy": false,
+   "testing": [
+    "Pregnant couples SCD screening and counseling",
+    "Standard of care for SCD positive pregnant couples"
+   ],
+   "sponsor": "Boston University",
+   "countries": [],
+   "usStates": [],
+   "sites": 0,
+   "url": "https://clinicaltrials.gov/study/NCT08006934",
+   "lastUpdate": "2026-12-22",
    "plain": null
   },
   {
@@ -5347,28 +5651,26 @@
    "plain": null
   },
   {
-   "nct": "NCT07752043",
-   "title": "Standard of Care Comparative Arm of Phase 1/2 Gene Therapy Trial DREPAMIR\" in Severe Sickle Cell Disease Patients",
+   "nct": "NCT08008624",
+   "title": "Serial Ketamine-Lidocaine Infusions for Chronic Pain Pain and Opioid Use in Sickle Cell Disease",
    "status": "NOT_YET_RECRUITING",
-   "kind": "gene",
-   "kindLabel": "Gene therapy",
+   "kind": "medicine",
+   "kindLabel": "Testing a medicine",
    "phase": null,
-   "minAge": 12.0,
-   "maxAge": 35.0,
-   "minAgeText": "12 Years",
-   "maxAgeText": "35 Years",
+   "minAge": 18.0,
+   "maxAge": 65.0,
+   "minAgeText": "18 Years",
+   "maxAgeText": "65 Years",
    "healthy": false,
    "testing": [
-    "standard of care"
+    "ketamine/ lidocaine group"
    ],
-   "sponsor": "Assistance Publique - Hôpitaux de Paris",
-   "countries": [
-    "France"
-   ],
+   "sponsor": "Mansoura University",
+   "countries": [],
    "usStates": [],
-   "sites": 1,
-   "url": "https://clinicaltrials.gov/study/NCT07752043",
-   "lastUpdate": "2026-08-07",
+   "sites": 0,
+   "url": "https://clinicaltrials.gov/study/NCT08008624",
+   "lastUpdate": "2026-12-22",
    "plain": null
   },
   {
